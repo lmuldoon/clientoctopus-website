@@ -28,6 +28,21 @@ get_header();
 		<div class="container small-text-container">
 			<div class="changelog-entry animated-up">
 				<div class="changelog-entry__header">
+					<h2 class="changelog-entry__version">1.4.8</h2>
+					<span class="changelog-entry__date">November 2026</span>
+					<span class="badge badge--release">Update</span>
+				</div>
+				<div class="stack changelog-entry__body">
+					<h3>Fixes</h3>
+					<ul>
+						<li>The "Pay Now" button now shows on invoices for accounts using PayPal. It previously appeared only when Stripe was configured, so PayPal-only accounts did not see it. Stripe accounts are unaffected</li>
+						<li>Invoices with no itemised breakdown now show their recorded amount on the client's invoice page. The page previously worked the total out from the line items alone, so an invoice saved without any, instalment invoices among them, displayed zero. The amount recorded against the invoice itself was always correct</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="changelog-entry animated-up">
+				<div class="changelog-entry__header">
 					<h2 class="changelog-entry__version">1.4.7</h2>
 					<span class="changelog-entry__date">November 2026</span>
 					<span class="badge badge--release">Update</span>
