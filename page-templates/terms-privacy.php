@@ -19,7 +19,7 @@ get_header();
 		<div class="container">
 			<div class="animated-up">
 				<h1 class="text-white">Terms &amp; Privacy Policy</h1>
-				<p style="color: rgba(255,255,255,0.75);">Last updated: May 2026</p>
+				<p style="color: rgba(255,255,255,0.75);">Last updated: December 2026</p>
 			</div>
 		</div>
 	</div>
@@ -33,8 +33,9 @@ get_header();
 				<h3>Use of the plugin</h3>
 				<p>Client Octopus is a WordPress plugin distributed under the <a href="https://www.gnu.org/licenses/gpl-2.0.html" target="_blank" rel="noopener">GNU General Public License v2.0 or later (GPL-2.0+)</a>. You are free to use, modify and distribute the plugin subject to the terms of that licence.</p>
 
-				<h3>Pro licence</h3>
-				<p>Client Octopus Pro licences are sold through Freemius. By purchasing a licence you agree to the Freemius <a href="https://freemius.com/terms/" target="_blank" rel="noopener">Terms of Service</a>. Licences are per-site and non-transferable unless otherwise stated at the time of purchase.</p>
+				<h3>Payments and billing</h3>
+				<p>Purchases are handled by Freemius, Inc., our Merchant of Record, which manages payment processing, billing, and applicable sales taxes. Purchases are also subject to the Freemius terms presented at checkout. We remain responsible for providing the product and product support under these Terms.</p>
+				<p>Pro and Agency licences are per-site and non-transferable unless otherwise stated at the time of purchase.</p>
 				<p>Refunds are available within 30 days of purchase if the plugin does not work as described and the issue cannot be resolved through support. Refund requests should be made via the support contact on this site.</p>
 
 				<h3>Limitation of liability</h3>
@@ -72,6 +73,9 @@ get_header();
 
 				<h4>Contact and enquiries</h4>
 				<p>If you contact us via a form or email, we retain your message and contact details solely for the purpose of responding to your enquiry. We do not sell or share your personal information with third parties.</p>
+
+				<h4>Payments and personal data</h4>
+				<p>We use Freemius, Inc. as our Merchant of Record. When you make a purchase, personal data such as your name, email address, billing details, and transaction information is collected by or shared with Freemius and stored to process payments, manage subscriptions and licences, and provide billing support. For more information about Freemius's data practices and your privacy rights, see the <a href="https://freemius.com/privacy/" target="_blank" rel="noopener">Freemius Privacy Policy</a>.</p>
 
 				<h3>The Client Octopus plugin</h3>
 				<p>The Client Octopus plugin itself does not collect, transmit or store any personal data from your website visitors. It operates entirely within your WordPress installation.</p>
