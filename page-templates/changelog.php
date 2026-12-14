@@ -28,6 +28,51 @@ get_header();
 		<div class="container small-text-container">
 			<div class="changelog-entry animated-up">
 				<div class="changelog-entry__header">
+					<h2 class="changelog-entry__version">1.5.0</h2>
+					<span class="changelog-entry__date">December 2026</span>
+					<span class="badge badge--release">Update</span>
+				</div>
+				<div class="stack changelog-entry__body">
+					<h3>New</h3>
+					<ul>
+						<li>An Appearance screen, on every plan including Free, with a live preview of a sample proposal, invoice, email and client portal that updates as you change anything. Nothing changes for your clients until you save. Choose the heading and body font from fifteen families, six of them web-safe fonts that need no download and are the ones most mail apps show as chosen, a Compact, Default or Relaxed text size, and the accent, page, document, heading and body-text colours. Everything applies to the proposal, the invoice, the client portal and the emails your clients receive, so the four cannot disagree. Fonts are served from your own site, so no request is made to Google or any other third party. Leave it alone and nothing changes: every default is the colour and size the documents already used</li>
+						<li>Portal Background, Portal Menu Colour and Portal Menu Item Colour, for accounts with the client portal. The menu's text, icons, dividers and hover states are worked out from the colour you pick rather than set separately, so a dark menu stays readable. The portal's panels and text follow the document colours above unless you set the portal's own, below, because a client reads their proposal and invoice inside those panels</li>
+						<li>Portal Heading Colour, Portal Body Text Colour and Portal Accent Colour, for accounts with the client portal. Headings, body text, table values and links follow these where set, so the portal can be coloured in its own right rather than only inheriting from the documents. Leave them unset and it inherits exactly as before</li>
+						<li>Email Background (Dark Mode) and Email Card Background (Dark Mode). Your client still receives one email, not two: the colours you picked are what an ordinary mail client shows, and the dark pair is applied on top only for a reader whose device is set to dark mode. Each email background has its own dark counterpart, so a dark email is a colour you chose rather than whatever the mail client decides to do to it, and the text, rules and tinted panels inside are adjusted to match. Leave the dark fields unset and your emails are exactly as they were</li>
+						<li>Logo for dark backgrounds: an optional second logo, used wherever your main one would otherwise sit on a dark surface, such as a dark proposal or invoice header, a dark portal menu, and a dark-mode email. Without one, a logo on a dark-mode email background is given a white plate to sit on rather than disappearing into it</li>
+						<li>Email colours of their own. They follow the document until you set them, so an email cannot disagree with the proposal it links to unless you choose that. Email Body Text Colour covers all of an email's text, including names, amounts, labels and the footer, and that text stays readable on a dark email card</li>
+						<li>Every text colour is checked against the background it will actually sit on. A pairing that cannot be read there is adjusted until it can, and the Appearance screen shows each colour's contrast and tells you when one has been adjusted rather than appearing to apply it. A readable combination is left exactly as you set it</li>
+						<li>Log time against a specific milestone, not just a client and project. Pick the milestone on the timer or when adding an entry by hand and it is stored with the hours. The list only offers milestones from the project you have selected, so time cannot be attributed to another job</li>
+						<li>Export your invoices as a file your accounting system can import. Unlike the existing CSV, which is a one-line-per-invoice summary, this one has a row per invoice line with the tax code and account code each line needs, which is what Xero and similar actually require. Sent, paid and overdue invoices are included; drafts are not, because their figures can still change</li>
+						<li>An Accounting tab in Settings, where you tell Client Octopus which code your accounting system uses for each of your VAT rates and which account your sales post to. It lists only the VAT rates your own invoices actually use. Nothing is filled in for you on purpose, because a wrong tax code would put the wrong VAT in your accounts, and an invoice using a rate you have not mapped is left out of the export rather than exported with a guess</li>
+						<li>Clients can now carry a billing address and a VAT number, on the client's own record. Both appear in the client's data export and are removed by an erasure request, like every other personal detail. They are optional, and they are what an accounting export needs in order to identify the customer. Where set, they also print in the Billed To block on the invoice your client sees, which is what a VAT invoice to a business customer is expected to carry</li>
+						<li>Set a different VAT rate on each invoice line. Tick "Set VAT per line" in the invoice editor and each line gets its own rate, so an invoice can mix standard-rated work with something zero-rated and still show the right VAT. The client's invoice gains a VAT column and lists the VAT for each rate separately, with the zero-rated amount stated, so the figures add up on the page. Invoices with a single rate are unchanged</li>
+						<li>Connect Xero and send your invoices to it (Agency). Sent, paid and overdue invoices are created in Xero as drafts for you to approve. Nothing is deleted, and nothing already in your accounts is changed. Automatic sending is off until you turn it on, so connecting to read your tax codes does not start writing to your books. An invoice already in Xero is never sent twice, even if the connection drops mid-send</li>
+						<li>Your real tax codes are read from Xero, so the Accounting tab offers a list to choose from instead of a box to type in. It also checks what you have already set and tells you if a code does not exist in your organisation, is an expenses code on what are sales invoices, or is mapped to a rate it does not match. Only codes that can be used on a sales invoice are offered: a UK organisation has fifteen tax rates, eleven of them showing 0%, and only one of those is right for a zero-rated sale</li>
+						<li>An invoice that cannot be sent is listed with the reason, before you send anything. A rate you have not mapped, or a currency your Xero organisation is not set up for, means that invoice is skipped rather than sent with a guess, and the Accounting tab now shows how many are in Xero, how many are waiting, and which will be skipped and why</li>
+						<li>A warning when scheduled tasks stop running. Recurring invoices, overdue marking, payment reconciliation, calendar sync and Xero sync all depend on WordPress cron, which only fires when someone visits the site, so on a quiet site they can stop with nothing to show for it. If they have not run for over an hour you now get told, along with what to ask your host for</li>
+						<li>Create a project for a client who has not signed a proposal. A project could previously only come into being when a client accepted one, so a client on a retainer or an ongoing maintenance agreement could not be given a project at all, and messages, milestones, files and approvals all hang off a project. There is now a New project button on the Projects tab of the client's record</li>
+					</ul>
+
+					<h3>Tweaks</h3>
+					<ul>
+						<li>Analytics now leads with revenue net of VAT, with the VAT-inclusive figure shown beneath it. The headline number was previously the gross amount, which is not what revenue usually means and is not what an accounting system reports, so the two would never have agreed</li>
+					</ul>
+
+					<h3>Fixes</h3>
+					<ul>
+						<li>The muted and secondary text on proposals, invoices and the client portal is now dark enough to meet the AA contrast standard. Several of the default greys, used for labels, captions, table headings and totals, sat below it, which is hardest on anyone reading on a phone outdoors. Colours you have set yourself are untouched</li>
+						<li>A payment taken through PayPal is now reconciled when the confirmation from PayPal never arrives. The check that runs every 15 minutes to catch this only ever ran for Stripe, so on an account set up with PayPal a completed payment could sit as pending indefinitely with nothing to clear it. Stripe accounts are unaffected</li>
+						<li>A client can now respond to an approval request on a project marked complete but not yet fully paid. Two rules disagreed about what complete meant, one counting payment and the other not, so the client was blocked at exactly the point you still need an answer from them</li>
+						<li>The client portal no longer adds different currencies together in the amount outstanding. A client with work billed in more than one currency saw a single total labelled with whichever currency happened to come first. Each currency is now listed on its own line, and a client billed in one currency still sees a plain figure</li>
+						<li>Invoices from a payment plan now show the VAT. The plan total already included it, but each instalment invoice was issued showing no VAT at all. The instalments still add up to exactly the plan total. Plans with no VAT rate are unchanged, and invoices already sent are left as they are</li>
+						<li>Images in a proposal no longer run off the page when the client clicks Download PDF. A large image printed at its full size, wider than the text, and was cut off at the right-hand edge, worst on images set to 80% or 50% width. Each image now stays within its set width and is centred, and the proposal on screen is unchanged</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="changelog-entry animated-up">
+				<div class="changelog-entry__header">
 					<h2 class="changelog-entry__version">1.4.8</h2>
 					<span class="changelog-entry__date">November 2026</span>
 					<span class="badge badge--release">Update</span>

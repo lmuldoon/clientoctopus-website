@@ -73,7 +73,7 @@ get_header();
 					<p class="section-lede">Expand your workflow with integrations and automations that keep your proposals, payments, projects, and notifications connected across the tools you already use.</p>
 					<div>
 						<ul class="card-list">
-							<li>Native Xero & QuickBooks sync</li>
+							<li>Native QuickBooks sync (Xero is now live)</li>
 							<li>More outbound webhook events</li>
 						</ul>
 					</div>

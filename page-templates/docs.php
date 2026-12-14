@@ -29,6 +29,7 @@ $docs_groups = [
 	'Get paid' => [
 		'invoices' => 'Invoices',
 		'payments' => 'Payments',
+		'accounting' => 'Accounting &amp; Xero',
 	],
 	'Deliver and run' => [
 		'client-portal' => 'Client Portal',
@@ -41,6 +42,7 @@ $docs_groups = [
 		'ai'            => 'AI Features',
 	],
 	'Reference' => [
+		'appearance'      => 'Appearance',
 		'settings'        => 'Settings',
 		'free-vs-pro'     => 'Free vs Pro',
 		'troubleshooting' => 'Troubleshooting',
@@ -57,6 +59,8 @@ $docs_plans = [
 	'calendar-sync' => ['Pro', 'Agency'],
 	'invoices'      => ['Free', 'Pro', 'Agency'],
 	'payments'      => ['Pro', 'Agency'],
+	'accounting'    => ['Free', 'Pro', 'Agency'],
+	'appearance'    => ['Free', 'Pro', 'Agency'],
 	'client-portal' => ['Pro', 'Agency'],
 	'projects'      => ['Agency'],
 	'team'          => ['Agency'],
@@ -265,7 +269,7 @@ $docs_start = [
 				<p>After activation a <strong>Client Octopus</strong> entry appears in your WordPress admin sidebar. The first time you open it, the setup wizard guides you through the essential steps. You can revisit any of these from <strong>Client Octopus &rarr; Settings</strong> later.</p>
 
 				<h3 class="h4">Step 1 — Add your branding</h3>
-				<p>Go to <strong>Client Octopus &rarr; Settings</strong>. Enter your business name, sender email, brand colour, and logo URL. These are applied to all outgoing emails and the client portal.</p>
+				<p>Go to <strong>Client Octopus &rarr; Settings</strong> and enter your business name and sender email. Then open <strong>Client Octopus &rarr; Appearance</strong> to add your logo and brand colour, and optionally your fonts and colours. These are applied to your proposals, invoices, the client portal and every email your clients receive. See <a href="#appearance">Appearance</a>.</p>
 
 				<h3 class="h4">Step 2 — Connect a payment provider <span class="badge badge--plan badge--pro">Pro</span> <span class="badge badge--plan badge--agency">Agency</span></h3>
 				<p>Go to <strong>Client Octopus &rarr; Settings</strong> and choose Stripe or PayPal as your payment provider, then enter its API credentials and webhook details before sending any proposals, so payment collection is ready from the start. See the <a href="#payments">Payments</a> section for the full setup steps.</p>
@@ -340,6 +344,9 @@ $docs_start = [
 				</div>
 				<p>Contacts are people to email, not people who can sign in. Portal sign-in links only ever go to the client's main email address and are never copied to a contact. A contact can be stored without an email address if you just want them on record.</p>
 
+				<h3 class="h4">Billing address and VAT number</h3>
+				<p>A client can carry an optional <strong>Billing Address</strong> and <strong>VAT Number</strong> on their own record. Where set, both print in the <strong>Billed To</strong> block on the invoice your client sees, which is what a VAT invoice to a business customer is expected to carry. They're also what the <a href="#accounting">accounting export</a> uses to identify the customer. Both are included in the client's personal data export and removed by an erasure request.</p>
+
 				<h3 class="h4">Tags</h3>
 				<p>Add custom tags to any client to organise and filter your client list — useful for grouping by service type, retainer status, referral source, or anything else that matters to your workflow. Manage the tags available across your account from the <strong>Manage Tags</strong> screen.</p>
 
@@ -384,10 +391,10 @@ $docs_start = [
 				<p>Wrap a word in <code>**double asterisks**</code> to make it bold, and start a line with <code>- </code> for a bullet or <code>1. </code> for a numbered step. This works in body sections, Callouts, line item and add-on descriptions, package tiers, and invoice descriptions and notes — so a scope of work doesn't have to be crammed into one long sentence.</p>
 
 				<h3 class="h4">Terms and conditions</h3>
-				<p>Add a <strong>Terms and Conditions</strong> block anywhere in a proposal — typically below the pricing. It renders as small print rather than body copy, so it reads like terms rather than part of your pitch. Set a default under <strong>Settings &rarr; Branding</strong> so you write your terms once instead of retyping them on every proposal; the Retainer template uses this default out of the box.</p>
+				<p>Add a <strong>Terms and Conditions</strong> block anywhere in a proposal — typically below the pricing. It renders as small print rather than body copy, so it reads like terms rather than part of your pitch. Set a default under <strong>Settings &rarr; General</strong> so you write your terms once instead of retyping them on every proposal; the Retainer template uses this default out of the box.</p>
 
 				<h3 class="h4">Custom document terminology</h3>
-				<p>If you send estimates, quotes, or statements of work rather than "proposals," set the word you use under <strong>Settings &rarr; Branding</strong> — with an optional plural for labels like "Statement of Work," where adding an "s" would read oddly. It replaces "Proposal" everywhere a client sees it: the document itself, the Accept and Decline buttons, the wording they sign against, the browser tab, the client portal, and every email they receive.</p>
+				<p>If you send estimates, quotes, or statements of work rather than "proposals," set the word you use under <strong>Settings &rarr; General</strong> — with an optional plural for labels like "Statement of Work," where adding an "s" would read oddly. It replaces "Proposal" everywhere a client sees it: the document itself, the Accept and Decline buttons, the wording they sign against, the browser tab, the client portal, and every email they receive.</p>
 
 				<h3 class="h4">Package Selector pricing</h3>
 				<p>Every proposal uses one of two pricing modes. <strong>Flat Pricing</strong> is a single set of line items totalling one price, same as before. <strong>Package Selector</strong> lets you define unlimited pricing tiers — each with its own independent line items — plus optional add-ons the client can toggle on top of whichever tier they pick. The client-facing proposal recalculates the total live as they choose, and their selection is locked in the moment they accept. Available on <strong>every plan</strong>.</p>
@@ -476,6 +483,9 @@ $docs_start = [
 
 				<h3 class="h4">Quantity and unit price</h3>
 				<p>Tick <strong>Itemise with quantity and unit price</strong> on a line item to bill it as a quantity and a rate instead of a single amount — the line reads "12.5 &times; 75.00" with the total worked out for you, which is what hourly, day-rate, and per-unit work needs. Invoices that don't use it are unaffected, and the line total is always calculated on the server, so it can never disagree with what the client is actually charged. An invoice raised from an accepted proposal keeps that proposal's quantities instead of flattening every line to one figure.</p>
+
+				<h3 class="h4">VAT per line</h3>
+				<p>Tick <strong>Set VAT per line</strong> in the invoice editor to give each line its own VAT rate, so one invoice can mix standard-rated work with something zero-rated. The client's invoice gains a VAT column and lists the VAT for each rate separately, with the zero-rated amount stated, so the figures add up on the page. Invoices with a single rate are unchanged.</p>
 
 				<h3 class="h4">Billing tracked time</h3>
 				<p>If you track time against a client (Pro/Agency — see <a href="#time-tracking">Time Tracking</a>), add it to a draft invoice as quantity-and-rate line items via <strong>Add unbilled time</strong>, grouped however you like. See the Time Tracking section for the full billing flow, including the 60-day staleness guard and what happens if the invoice is cancelled.</p>
@@ -600,6 +610,38 @@ CHECKOUT.ORDER.VOIDED</code></pre>
 				<?php $docs_pager('payments'); ?>
 			</section>
 
+			<!-- ─── ACCOUNTING ────────────────────────────────────────────────── -->
+
+			<section class="docs-section stack" id="accounting">
+				<?php $docs_crumb('accounting'); ?>
+				<h2>Accounting &amp; Xero</h2>
+				<?php $docs_badges('accounting'); ?>
+				<p>Get your invoices into your accounting system without retyping them. Every plan can export invoices as a file your accounting software imports. On <strong>Agency</strong>, you can also connect Xero and send invoices to it directly.</p>
+
+				<h3 class="h4">Setting up your codes</h3>
+				<p>Go to <strong>Client Octopus &rarr; Settings &rarr; Accounting</strong>. For each VAT rate your invoices actually use, enter the tax code your accounting system uses for it, then enter the account your sales post to. Only the rates found on your own invoices are listed.</p>
+				<p>Nothing is filled in for you, on purpose. A wrong tax code would put the wrong VAT in your accounts, so Client Octopus never guesses. An invoice using a rate you haven't mapped is left out of the export rather than exported with a guess.</p>
+
+				<h3 class="h4">Exporting for your accounting system</h3>
+				<p>On the Invoices screen, click <strong>Export for accounting</strong>. Unlike the regular <strong>Export CSV</strong>, which gives one summary line per invoice, this file has a row for every invoice line, each with the tax code and account code it needs. That's what Xero and similar systems require to import invoices.</p>
+				<p>Sent, paid and overdue invoices are included. Drafts are not, because their figures can still change. Add a <a href="#clients">billing address and VAT number</a> to your clients so the export can identify each customer.</p>
+
+				<h3 class="h4">Connecting Xero <span class="badge badge--plan badge--agency">Agency</span></h3>
+				<p>Click <strong>Connect Xero</strong> on the Accounting tab and sign in to Xero to choose your organisation. Once connected, your real tax codes are read from Xero, so you pick each code from a list instead of typing it. Only codes that can be used on a sales invoice are offered.</p>
+				<p>Client Octopus also checks the codes you've already set and tells you if one doesn't exist in your organisation, is an expenses code (your invoices are sales), or doesn't match the rate it's mapped to.</p>
+				<div class="docs-callout">
+					<span class="docs-callout__label">Tip</span>
+					<p>A UK Xero organisation has fifteen tax rates, eleven of them showing 0%. For zero-rated sales, pick the zero-rated income code, not <strong>No VAT</strong>. No VAT means the sale is outside the scope of VAT, which is a different thing on your VAT return.</p>
+				</div>
+
+				<h3 class="h4">Sending invoices to Xero <span class="badge badge--plan badge--agency">Agency</span></h3>
+				<p>Sent, paid and overdue invoices are created in Xero as <strong>drafts</strong> for you to approve. Nothing is deleted, and nothing already in your accounts is changed. An invoice already in Xero is never sent twice, even if the connection drops mid-send.</p>
+				<p>Automatic sending is off until you turn it on, so connecting just to read your tax codes doesn't start writing to your books. Before anything is sent, the Accounting tab shows how many invoices are in Xero, how many are waiting, and which will be skipped and why. A rate you haven't mapped, or a currency your Xero organisation isn't set up for, means that invoice is skipped rather than sent with a guess.</p>
+				<p>Automatic sending runs on WordPress's scheduled tasks. If those stop, you'll see a warning; see <a href="#troubleshooting">Troubleshooting</a>.</p>
+
+				<?php $docs_pager('accounting'); ?>
+			</section>
+
 			<!-- ─── CLIENT PORTAL ─────────────────────────────────────────────── -->
 
 			<section class="docs-section stack" id="client-portal">
@@ -611,7 +653,7 @@ CHECKOUT.ORDER.VOIDED</code></pre>
 				<h3 class="h4">How clients log in</h3>
 				<p>Client Octopus uses <strong>magic links</strong>. When a proposal is accepted, the client receives an email with a one-time login link. Clicking it authenticates them and redirects to the portal dashboard. Links are single-use and expire after 24 hours. Clients can optionally set a password for future logins.</p>
 				<p>The portal login page lives at <code>/clientoctopus/login</code> on your site. No custom domain or subdomain is required — it runs on the same domain as your WordPress install.</p>
-				<p>Under <strong>Client Octopus &rarr; Settings</strong>, you can upload a <strong>Login Background Image</strong> for this screen. When set, the login card becomes a frosted glass panel with your logo moved inside it, so it stays legible over the photo.</p>
+				<p>Under <strong>Client Octopus &rarr; Appearance</strong>, you can upload a <strong>Login Background Image</strong> for this screen. When set, the login card becomes a frosted glass panel with your logo moved inside it, so it stays legible over the photo.</p>
 
 				<h3 class="h4">Portal pages</h3>
 				<div class="docs-table">
@@ -647,6 +689,9 @@ CHECKOUT.ORDER.VOIDED</code></pre>
 				</table>
 				</div>
 
+				<h3 class="h4">Portal colours</h3>
+				<p>Set the portal's background, menu, heading, body text and accent colours under <strong>Client Octopus &rarr; Appearance</strong>. Leave them unset and the portal follows your document colours. If a client is billed in more than one currency, the amount outstanding is listed per currency rather than added together. See <a href="#appearance">Appearance</a>.</p>
+
 				<h3 class="h4">Basic vs Full portal</h3>
 				<p><strong>Pro (Basic)</strong> — Clients can view proposals, accept or decline, and see payment history. No project access.</p>
 				<p><strong>Agency (Full)</strong> — Clients also see project milestones, can approve deliverables, download files, and message the agency directly from the portal. An unread-message indicator shows on the Projects menu and on the project itself, so a client can see at a glance which project has something new waiting for them.</p>
@@ -664,6 +709,7 @@ CHECKOUT.ORDER.VOIDED</code></pre>
 				<h2>Projects &amp; Milestones</h2>
 				<?php $docs_badges('projects'); ?>
 				<p>Projects are available on the <strong>Agency plan</strong> only. When a client accepts a proposal, a project is automatically created and linked to that proposal and client.</p>
+				<p>For a client on a retainer or maintenance agreement who hasn't signed a proposal, open the client's record, go to the <strong>Projects</strong> tab and click <strong>New project</strong>.</p>
 
 				<h3 class="h4">Project statuses</h3>
 				<ul>
@@ -677,7 +723,7 @@ CHECKOUT.ORDER.VOIDED</code></pre>
 				<p>When a client accepts a proposal, a milestone is created automatically for each line item — its name comes from the first line of the line item, with the rest kept as its detail and shown underneath in both the project and the client portal.</p>
 
 				<h3 class="h4">Approvals</h3>
-				<p>Create approval requests against any project for designs, content, deliverables, or other items. The client sees the request in the portal and can approve or reject it with a comment. Statuses: <strong>Pending</strong>, <strong>Approved</strong>, <strong>Rejected</strong>.</p>
+				<p>Create approval requests against any project for designs, content, deliverables, or other items. The client sees the request in the portal and can approve or reject it with a comment. Statuses: <strong>Pending</strong>, <strong>Approved</strong>, <strong>Rejected</strong>. A client can still respond to an approval on a project marked complete that hasn't been fully paid.</p>
 
 				<h3 class="h4">File uploads</h3>
 				<p>Upload files to any project from <strong>Client Octopus &rarr; Projects</strong>. Clients can download them from the portal. Each Agency account has a <strong>1 GB total storage limit</strong> across all projects. Files are stored securely and served via authenticated URLs.</p>
@@ -866,7 +912,7 @@ $data = json_decode( $payload, true );
 				<p>Start a timer from the Time screen, or from the clock icon in the WordPress toolbar on any admin page. The timer lives on your site rather than in your browser, so it keeps running even if you close the tab — it's only stopped when you stop it.</p>
 
 				<h3 class="h4">Logging time manually</h3>
-				<p>Prefer to log time after the fact? Add an entry directly with a duration, date, and description. Every entry — timed or manual — is assigned to a client and, on Agency, optionally to a project, and can be marked <strong>non-billable</strong> if it shouldn't be invoiced. Durations can be corrected in place afterwards.</p>
+				<p>Prefer to log time after the fact? Add an entry directly with a duration, date, and description. Every entry — timed or manual — is assigned to a client and, on Agency, optionally to a project and one of its milestones, and can be marked <strong>non-billable</strong> if it shouldn't be invoiced. Durations can be corrected in place afterwards.</p>
 
 				<h3 class="h4">Team timesheets <span class="badge badge--plan badge--agency">Agency</span></h3>
 				<p>On Agency accounts with more than one team member, the timesheet shows who logged each entry and can be filtered by person, so you can see where time is actually going across the team.</p>
@@ -910,7 +956,7 @@ $data = json_decode( $payload, true );
 					<tbody>
 						<tr>
 							<td>Total Revenue</td>
-							<td>Sum of all completed payments in the selected period</td>
+							<td>Revenue net of VAT for the selected period, with the VAT-inclusive figure shown beneath it, so it matches what your accounting system reports</td>
 						</tr>
 						<tr>
 							<td>Proposals Sent</td>
@@ -993,15 +1039,46 @@ $data = json_decode( $payload, true );
 				<?php $docs_pager('ai'); ?>
 			</section>
 
+			<!-- ─── APPEARANCE ────────────────────────────────────────────────── -->
+
+			<section class="docs-section stack" id="appearance">
+				<?php $docs_crumb('appearance'); ?>
+				<h2>Appearance</h2>
+				<?php $docs_badges('appearance'); ?>
+				<p>Go to <strong>Client Octopus &rarr; Appearance</strong> to style everything your clients see. A live preview of a sample proposal, invoice, email and client portal updates as you change anything, and nothing changes for your clients until you save. Leave it alone and nothing changes: every default is the colour and size the documents already used.</p>
+				<p>Your choices apply to the proposal, the invoice, the client portal and the emails your clients receive, so the four never disagree.</p>
+
+				<h3 class="h4">Fonts and text size</h3>
+				<p>Choose a heading font and a body font from fifteen families. Six are web-safe fonts that need no download, and they're the ones most mail apps will actually show. Then pick a <strong>Compact</strong>, <strong>Default</strong> or <strong>Relaxed</strong> text size. Fonts are served from your own site, so no request is made to Google or any other third party.</p>
+
+				<h3 class="h4">Brand and logo</h3>
+				<p>Set your <strong>Brand Colour</strong>, an optional <strong>Button Colour</strong> for when your brand colour doesn't work as a solid button, and your <strong>Logo</strong>. Add an optional <strong>Logo for dark backgrounds</strong> and it's used wherever your main logo would sit on a dark surface: a dark proposal or invoice header, a dark portal menu, or a dark-mode email. Without one, a logo on a dark-mode email is given a white plate so it doesn't disappear.</p>
+
+				<h3 class="h4">Proposal and invoice colours</h3>
+				<p>Set the page and document backgrounds, heading and body text colours, and header colours for proposals and invoices separately.</p>
+
+				<h3 class="h4">Client portal colours <span class="badge badge--plan badge--pro">Pro</span> <span class="badge badge--plan badge--agency">Agency</span></h3>
+				<p>Set the <strong>Portal Background</strong>, <strong>Portal Menu Colour</strong> and <strong>Portal Menu Item Colour</strong>. The menu's text, icons, dividers and hover states are worked out from the colour you pick, so a dark menu stays readable. <strong>Portal Heading Colour</strong>, <strong>Portal Body Text Colour</strong> and <strong>Portal Accent Colour</strong> let you colour the portal in its own right; leave them unset and it follows your document colours. The portal's <strong>Login Background Image</strong> is set here too.</p>
+
+				<h3 class="h4">Email colours</h3>
+				<p>Emails follow your document colours until you set their own, so an email can't disagree with the proposal it links to unless you choose that. <strong>Email Body Text Colour</strong> covers all of an email's text, including names, amounts, labels and the footer.</p>
+				<p>Add <strong>Email Background (Dark Mode)</strong> and <strong>Email Card Background (Dark Mode)</strong> to control how your emails look on a device set to dark mode. Your client still receives one email: the dark colours are applied only when their device is in dark mode, and the text, rules and tinted panels inside are adjusted to match. Leave them unset and your emails are exactly as they were.</p>
+
+				<h3 class="h4">Readable colours, checked for you</h3>
+				<p>Every text colour is checked against the background it will actually sit on. If a pairing can't be read, it's adjusted until it can, and the Appearance screen shows each colour's contrast and tells you when one has been adjusted. A readable combination is left exactly as you set it.</p>
+
+				<?php $docs_pager('appearance'); ?>
+			</section>
+
 			<!-- ─── SETTINGS ──────────────────────────────────────────────────── -->
 
 			<section class="docs-section stack" id="settings">
 				<?php $docs_crumb('settings'); ?>
 				<h2>Settings</h2>
 				<?php $docs_badges('settings'); ?>
-				<p>All settings are under <strong>Client Octopus &rarr; Settings</strong>, organised into tabs: <strong>Branding</strong>, <strong>Payments</strong>, <strong>Leads</strong>, <strong>Booking</strong>, <strong>Automations</strong>, and <strong>Advanced</strong>. This page requires the WordPress <code>manage_options</code> capability (site administrators only).</p>
+				<p>All settings are under <strong>Client Octopus &rarr; Settings</strong>, organised into tabs: <strong>General</strong>, <strong>Lead Capture</strong>, <strong>Automations</strong>, <strong>Payments</strong>, <strong>Booking</strong>, <strong>Accounting</strong>, and <strong>Advanced</strong>. Your logo, colours and fonts live on their own <a href="#appearance">Appearance</a> screen. This page requires the WordPress <code>manage_options</code> capability (site administrators only).</p>
 
-				<h3 class="h4">Branding (all plans)</h3>
+				<h3 class="h4">General (all plans)</h3>
 				<div class="docs-table">
 				<table>
 					<thead>
@@ -1043,22 +1120,6 @@ $data = json_decode( $payload, true );
 							<td>Sender Email</td>
 							<td>The "From" address on all outgoing emails</td>
 						</tr>
-						<tr>
-							<td>Brand Colour</td>
-							<td>Proposal CTA buttons, portal accent colour</td>
-						</tr>
-						<tr>
-							<td>Portal Button Colour</td>
-							<td>Optional override for buttons in the client portal and public proposal/invoice/payment pages, used when Brand Colour doesn't work well as a solid button fill. Leave blank to use Brand Colour — button text colour is chosen automatically for contrast</td>
-						</tr>
-						<tr>
-							<td>Logo URL</td>
-							<td>Emails, portal header — recommended max 180&times;48&nbsp;px</td>
-						</tr>
-						<tr>
-							<td>Login Background Image</td>
-							<td>Background image for the client portal login screen (Pro/Agency). The login card automatically becomes a frosted glass panel with the logo moved inside it for legibility over the photo</td>
-						</tr>
 					</tbody>
 				</table>
 				</div>
@@ -1071,6 +1132,9 @@ $data = json_decode( $payload, true );
 
 				<h3 class="h4">PayPal API Credentials <span class="badge badge--plan badge--pro">Pro</span> <span class="badge badge--plan badge--agency">Agency</span></h3>
 				<p>Enter your PayPal <strong>Client ID</strong> and <strong>Secret</strong> from the PayPal Developer Dashboard, set <strong>Mode</strong> to Sandbox or Live, and paste in the <strong>Webhook ID</strong> from your configured PayPal webhook. A status badge shows whether Client Octopus is in Live or Test mode. See <a href="#payments">Payments</a> for full setup steps.</p>
+
+				<h3 class="h4">Accounting</h3>
+				<p>Map each of your VAT rates to your accounting system's tax code, set the account your sales post to, and (on Agency) connect Xero. See <a href="#accounting">Accounting &amp; Xero</a>.</p>
 
 				<h3 class="h4">Testimonial Emails <span class="badge badge--plan badge--pro">Pro</span> <span class="badge badge--plan badge--agency">Agency</span></h3>
 				<p>Enable automated review-request emails sent to clients after their final payment is collected. Configure the email body, the URL you want them to visit (e.g. a Google Reviews or Trustpilot page), and the button label (default: &ldquo;Leave a Review&rdquo;).</p>
@@ -1213,6 +1277,24 @@ $data = json_decode( $payload, true );
 							<td><span class="docs-tick" aria-label="Included"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span></td>
 						</tr>
 						<tr>
+							<td>Per-line VAT on invoices</td>
+							<td><span class="docs-tick" aria-label="Included"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span></td>
+							<td><span class="docs-tick" aria-label="Included"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span></td>
+							<td><span class="docs-tick" aria-label="Included"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span></td>
+						</tr>
+						<tr>
+							<td>Accounting export</td>
+							<td><span class="docs-tick" aria-label="Included"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span></td>
+							<td><span class="docs-tick" aria-label="Included"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span></td>
+							<td><span class="docs-tick" aria-label="Included"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span></td>
+						</tr>
+						<tr>
+							<td>Xero sync</td>
+							<td><span class="docs-dash" aria-label="Not included">&mdash;</span></td>
+							<td><span class="docs-dash" aria-label="Not included">&mdash;</span></td>
+							<td><span class="docs-tick" aria-label="Included"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span></td>
+						</tr>
+						<tr>
 							<td>Auto-charge recurring invoices</td>
 							<td><span class="docs-dash" aria-label="Not included">&mdash;</span></td>
 							<td><span class="docs-tick" aria-label="Included"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span></td>
@@ -1253,6 +1335,12 @@ $data = json_decode( $payload, true );
 							<td><span class="docs-dash" aria-label="Not included">&mdash;</span></td>
 							<td><span class="docs-dash" aria-label="Not included">&mdash;</span></td>
 							<td>1 GB total</td>
+						</tr>
+						<tr>
+							<td>Custom fonts &amp; colours (Appearance)</td>
+							<td><span class="docs-tick" aria-label="Included"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span></td>
+							<td><span class="docs-tick" aria-label="Included"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span></td>
+							<td><span class="docs-tick" aria-label="Included"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span></td>
 						</tr>
 						<tr>
 							<td>Team seats</td>
@@ -1299,6 +1387,10 @@ $data = json_decode( $payload, true );
 					<li><strong>Endpoint is publicly accessible</strong> — same requirement as Stripe; PayPal cannot reach <code>localhost</code> or sites behind a VPN.</li>
 				</ul>
 
+				<h3 class="h4">"Scheduled tasks have not run" warning</h3>
+				<p>Recurring invoices, overdue marking, payment reconciliation, calendar sync and Xero sync all rely on WordPress cron. WordPress cron only fires when someone visits your site, so on a quiet site these tasks can quietly stop. If they haven't run for over an hour, Client Octopus shows a warning in your admin.</p>
+				<p>The fix is to ask your host to run WordPress cron every five minutes, or to add a server cron job that requests <code>wp-cron.php</code>. The warning tells you exactly what to ask for.</p>
+
 				<h3 class="h4">Emails not sending</h3>
 				<p>Client Octopus sends email via <code>wp_mail()</code>. If emails are not arriving, check your WordPress mail configuration — many hosts block outgoing PHP mail by default. Install an SMTP plugin (e.g. WP Mail SMTP) and configure a transactional mail provider such as Postmark, SendGrid, or Mailgun.</p>
 
@@ -1318,6 +1410,9 @@ $data = json_decode( $payload, true );
 				<h3 class="h4">AI relay</h3>
 				<p>When you trigger an AI action in the proposal editor, the selected proposal text is sent to the Client Octopus relay server to process the request. The text is not stored after the response is returned. The relay does not share your content with third parties. No AI actions are triggered automatically — data is only sent when you explicitly click an AI action button.</p>
 
+				<h3 class="h4">Xero <span class="badge badge--plan badge--agency">Agency</span></h3>
+				<p>Xero is only contacted if you connect it. The connection runs through the Client Octopus relay, which holds the Xero access tokens, so your WordPress site never stores them. Invoices are only sent to Xero when you send them or turn on automatic sending, and each one includes the client details the invoice needs, such as name, billing address and VAT number.</p>
+
 				<h3 class="h4">Payments</h3>
 				<p>Payment card details are handled entirely by your active payment provider (Stripe or PayPal) and never pass through your WordPress site or the Client Octopus relay. Client Octopus stores only the provider's payment/order reference and payment status — never card numbers, CVVs, or bank details.</p>
 
@@ -1326,7 +1421,7 @@ $data = json_decode( $payload, true );
 
 				<h3 class="h4">GDPR considerations</h3>
 				<p>Because all client data lives in your database, you are the data controller. You are responsible for your own privacy policy, cookie notice, and any data subject requests from your clients. Client Octopus does not act as a data processor on your behalf beyond the AI relay described above.</p>
-				<p>Client Octopus integrates with WordPress's own <strong>Tools &rarr; Export/Erase Personal Data</strong> tools, so you don't have to track down a client's records by hand when a request comes in. An export or erasure request covers client records, client contacts, leads, booked calls, the name and IP address recorded when a proposal was signed, project messages, approval comments, and unsubscribe preferences. Erasure deletes booked calls, project messages, approval comments, and client contacts outright; invoices, payments, and accepted proposals are kept but stripped of personal details (including anonymising the signing IP), since accounting records have to be retained for tax purposes — the confirmation shown at the end of an erasure states exactly what was kept and why.</p>
+				<p>Client Octopus integrates with WordPress's own <strong>Tools &rarr; Export/Erase Personal Data</strong> tools, so you don't have to track down a client's records by hand when a request comes in. An export or erasure request covers client records (including billing addresses and VAT numbers), client contacts, leads, booked calls, the name and IP address recorded when a proposal was signed, project messages, approval comments, and unsubscribe preferences. Erasure deletes booked calls, project messages, approval comments, and client contacts outright; invoices, payments, and accepted proposals are kept but stripped of personal details (including anonymising the signing IP), since accounting records have to be retained for tax purposes — the confirmation shown at the end of an erasure states exactly what was kept and why.</p>
 
 				<?php $docs_pager('privacy'); ?>
 			</section>

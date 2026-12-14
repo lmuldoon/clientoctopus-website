@@ -81,7 +81,7 @@ get_header();
 			<p class="section-lede">Time tracking is one of Bonsai's best-known features, included from its cheapest tier. Client Octopus added time tracking in late 2026 (Pro and Agency) — start a timer from the WordPress toolbar or log time manually, assign it to a client, and bill it onto an invoice with automatic quantity-and-rate line items. Newer than Bonsai's, but built to the same end: turning tracked hours into an invoice without re-entering them.</p>
 
 			<h3 class="section-subheading">Branding</h3>
-			<p class="section-lede">Bonsai shows its own branding to your clients until you reach the Premium tier ($29&ndash;39/month). Client Octopus's equivalent credit is off by default on every plan, including Free — you only see it if you deliberately opt in under Settings &rarr; Branding.</p>
+			<p class="section-lede">Bonsai shows its own branding to your clients until you reach the Premium tier ($29&ndash;39/month). Client Octopus's equivalent credit is off by default on every plan, including Free — you only see it if you deliberately opt in under Settings &rarr; General.</p>
 
 			<h3 class="section-subheading">Feature comparison</h3>
 			<table class="docs-comparison-table">
