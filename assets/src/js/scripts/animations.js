@@ -79,7 +79,9 @@ function animateHero() {
 	const eyebrow = document.querySelector('.hero__eyebrow');
 	const sub = document.querySelector('.hero__lede');
 	const actions = document.querySelector('.hero__actions');
-	const heroImg = document.querySelector('.browser-frame');
+	// Scoped to the hero: unscoped, this grabbed the first .browser-frame on pages
+	// whose hero has none (e.g. a how-it-works screenshot) and scaled it.
+	const heroImg = document.querySelector('.hero .browser-frame');
 
 	// ── Split H1 into word spans ──────────────────────────────────────────────
 	if (h1) {
@@ -246,19 +248,32 @@ function animateFlowParagraph() {
 	gsap.set(inners, { y: '115%' });
 	gsap.set(text, { opacity: 1 }); // words are now tucked below their masks, so show the paragraph
 
-	ScrollTrigger.create({
+	let revealed = false;
+	const reveal = () => {
+		if (revealed) return;
+		revealed = true;
+		gsap.to(inners, {
+			y: '0%',
+			stagger: { amount: 1.4 },
+			duration: 0.75,
+			ease: 'power3.out',
+		});
+	};
+
+	// Reveal from either direction. After a refresh the browser restores the scroll
+	// position below the paragraph, so scrolling back up enters it from below
+	// (onEnterBack), which onEnter alone never caught, leaving the words hidden.
+	const trigger = ScrollTrigger.create({
 		trigger: text,
 		start: 'top 85%',
-		once: true,
-		onEnter: () => {
-			gsap.to(inners, {
-				y: '0%',
-				stagger: { amount: 1.4 },
-				duration: 0.75,
-				ease: 'power3.out',
-			});
-		},
+		end: 'bottom top',
+		onEnter: reveal,
+		onEnterBack: reveal,
+		onLeave: reveal,
 	});
+
+	// Loaded already past it (e.g. refresh lower down the page): show it straight away.
+	if (window.scrollY > trigger.start) reveal();
 }
 
 function animateElements() {

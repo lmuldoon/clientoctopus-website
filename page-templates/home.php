@@ -125,7 +125,7 @@ get_header();
 				<div class="feature-cell feature-cell--stone">
 					<div class="feature-cell__tentacle" aria-hidden="true"><?php include_asset('static/tentacle.svg'); ?></div>
 					<h3>Looks like you hired a designer.</h3>
-					<p>A branded portal where clients review proposals, pay invoices, approve work, and download files.</p>
+					<p>Pick your fonts and colours once and see them live on your proposals, invoices, emails and client portal. Every page your client sees matches your brand.</p>
 				</div>
 
 				<div class="feature-cell feature-cell--grey">

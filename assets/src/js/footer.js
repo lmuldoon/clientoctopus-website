@@ -53,6 +53,17 @@ const inlineLightbox = GLightbox({
 	width: '1000px',
 });
 
+// Click a how-it-works screenshot to see it full size
+const screenshotLightbox = GLightbox({
+	selector: '.js-screenshot-zoom',
+	openEffect: 'fade',
+	closeEffect: 'fade',
+	loop: false,
+	touchNavigation: true,
+	draggable: false,
+	zoomable: true,
+});
+
 // AOS Animations
 import AOS from 'aos';
 

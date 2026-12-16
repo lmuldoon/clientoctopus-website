@@ -3,14 +3,20 @@
     gap: 1.5rem;
     align-items: center;
 
+    // Text 40% / screenshot 60%, so tall screenshots get more room
     @screen md {
-        grid-template-columns: 2fr 2fr;
-        gap: 6rem;
+        // minmax(0, …) stops a wide screenshot forcing its column wider than the layout
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 4rem;
+    }
+
+    > * {
+        min-width: 0;
     }
 
     &.feature__container-right {
         @screen md {
-            //grid-template-columns: 3fr 2fr;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
         }
 
         .feature__content {
@@ -45,7 +51,7 @@
         img {
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            //box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
         }
     }
 
@@ -76,6 +82,127 @@
                 display: block;
             }
         }
+    }
+}
+
+// ─── SHOWCASE: wide screenshots shown full width under their text ────────────
+
+.feature-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+
+    > * {
+        min-width: 0;
+    }
+
+    &__intro {
+        display: grid;
+        gap: 1rem;
+
+        @screen md {
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            gap: 4rem;
+            align-items: start;
+            text-align: left;
+        }
+
+        h3 {
+            margin: 0;
+            max-width: 16ch;
+            text-wrap: balance;
+
+            @media (max-width: 767px) {
+                margin-inline: auto;
+            }
+        }
+
+        p {
+            color: var(--color-slate-600);
+        }
+    }
+
+    &__media {
+        padding: clamp(0.75rem, 3vw, 3rem);
+        border-radius: var(--border-radius);
+        background: var(--color-lightindigo);
+    }
+
+    &__frame {
+        display: block;
+        position: relative;
+
+        .browser-frame {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 12px;
+            transition: transform 0.4s ease;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+        }
+
+        &:hover .browser-frame {
+            transform: translateY(-4px);
+        }
+    }
+}
+
+// ─── CLICK TO ENLARGE ─────────────────────────────────────────────────────────
+
+.js-screenshot-zoom {
+    cursor: zoom-in;
+}
+
+.feature__zoom {
+    display: block;
+    position: relative;
+
+    .browser-frame {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 12px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+.screenshot-zoom-hint {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    background: var(--color-navy);
+    color: var(--color-white);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+
+    .js-screenshot-zoom:hover &,
+    .js-screenshot-zoom:focus-visible & {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    // No hover on touch screens, so keep it visible
+    @media (hover: none) {
+        opacity: 0.9;
+        transform: none;
     }
 }
 

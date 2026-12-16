@@ -38,16 +38,20 @@ get_header();
 
 
 	<!-- ═══════════════════════════════════════════════════════════════════════════
-     LEAD CAPTURE
+     LEAD CAPTURE & CALL BOOKING
 ════════════════════════════════════════════════════════════════════════════════ -->
 
-	<section class="section section--feature bg-stone">
+	<section class="section section--feature">
 		<div class="container animated-up">
-			<p class="section-eyebrow">Lead Capture</p>
-			<h2 class="section-heading">Turn website visitors into leads, automatically</h2>
+			<p class="section-eyebrow">Lead Capture &amp; Call Booking</p>
+			<h2 class="section-heading">Turn website visitors into leads and booked calls</h2>
 			<p class="section-lede">Embed the <code>[clientoctopus_lead_form]</code> shortcode on any page and every inquiry lands directly in Client Octopus, instead of a separate form plugin you have to check on its own. Choose which fields to show and require, customise their labels, and add a consent line — available on every plan, including Free.</p>
 
-			<p class="section-lede">Every submission appears in a dedicated Leads screen where you can track status, mark a lead as contacted, archive it, or convert it straight into a client record with one click. Optional Cloudflare Turnstile CAPTCHA and configurable submission rate limits help keep automated spam out, and you can turn on an automatic reply to whoever submits the form — including a direct link to book a call, if Call Booking is enabled.</p>
+			<p class="section-lede">Every submission appears in a dedicated Leads screen where you can track status, mark a lead as contacted, archive it, or convert it straight into a client record with one click. Optional Cloudflare Turnstile CAPTCHA and configurable submission rate limits help keep automated spam out, and you can turn on an automatic reply to whoever submits the form — including a direct link to book a call.</p>
+
+			<p class="section-lede">On <strong>Pro and Agency</strong>, add the <code>[clientoctopus_booking_form]</code> shortcode and leads and clients can book a call based on your weekly availability, buffer time between calls, minimum notice, and how far in advance someone's allowed to book. Both of you get a confirmation email with a calendar invite (<code>.ics</code> attachment) and a one-click "Add to Google Calendar" link, followed by a reminder an hour before the call. Manage every booking — view, search, cancel — from a dedicated Bookings screen.</p>
+
+			<p class="section-lede">Connect <strong>Google Calendar</strong>, <strong>Microsoft 365/Outlook</strong>, or <strong>Apple iCloud</strong> to sync both ways: existing events on your calendar automatically block matching slots in your availability (shown with their real event title), and every confirmed booking is pushed out to every connected calendar as a real event, including your meeting link — no manually adding calls to your calendar ever again.</p>
 		</div>
 	</section>
 
@@ -56,7 +60,7 @@ get_header();
      REPLACES — Before vs After
 ════════════════════════════════════════════════════════════════════════════════ -->
 
-	<section class="section section--feature">
+	<section class="section section--feature bg-stone">
 		<div class="container animated-up">
 			<p class="section-eyebrow">Proposals</p>
 			<h2 class="section-heading">Create proposals that look professional and close faster</h2>
@@ -69,7 +73,7 @@ get_header();
 	</section>
 
 
-	<section class="section section--feature pt-0">
+	<section class="section section--feature pt-0 bg-stone">
 		<div class="container">
 			<div class="feature__container">
 				<div class="feature__content stack animated-up">
@@ -77,13 +81,16 @@ get_header();
 					<p>Client Octopus includes a guided 5-step proposal builder with customisable templates, AI-assisted writing, and drag-and-drop content sections to help you create polished proposals quickly. It also supports dynamic pricing with VAT, discounts, deposits, and multi-currency handling to keep every proposal accurate and client-ready.</p>
 				</div>
 				<div class="feature__image animated-up">
-					<img src="/static/images/screenshots/proposal-template-wizard.jpg?v=1" srcset="/static/images/screenshots/proposal-template-wizard-800.jpg 782w, /static/images/screenshots/proposal-template-wizard.jpg 1675w" sizes="(max-width: 768px) 100vw, 900px" alt="Wordpress plugin Client Octopus proposal builder" width="1675" height="1712" fetchpriority="high" />
+					<a class="feature__zoom js-screenshot-zoom" href="/static/images/screenshots/proposal-template-wizard.jpg?v=1" data-type="image" aria-label="View full-size screenshot: Wordpress plugin Client Octopus proposal builder">
+						<img src="/static/images/screenshots/proposal-template-wizard.jpg?v=1" srcset="/static/images/screenshots/proposal-template-wizard-800.jpg 782w, /static/images/screenshots/proposal-template-wizard.jpg 1675w" sizes="(max-width: 768px) 100vw, 900px" alt="Wordpress plugin Client Octopus proposal builder" width="1675" height="1712" fetchpriority="high" />
+						<span class="screenshot-zoom-hint" aria-hidden="true"><iconify-icon icon="lucide:maximize-2" width="14" height="14"></iconify-icon> Click to enlarge</span>
+					</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="section section--feature pt-0">
+	<section class="section section--feature pt-0 bg-stone">
 		<div class="container">
 			<div class="feature__container feature__container-right">
 				<div class="feature__content stack animated-up">
@@ -91,7 +98,8 @@ get_header();
 					<p>Client Octopus lets you securely share proposals via email with one click, where clients can accept, decline, or request revisions, with Stripe or PayPal payments available on acceptance. It also provides real-time proposal status tracking, email notifications, and fully mobile-friendly proposal pages for a smooth client experience across devices.</p>
 				</div>
 				<div class="feature__image animated-up">
-					<div class="browser-frame">
+					<a class="feature__zoom js-screenshot-zoom" href="/static/images/screenshots/client-proposal.jpg?v=2" data-type="image" aria-label="View full-size screenshot: Wordpress plugin Client Octopus proposal example">
+						<div class="browser-frame">
 						<div class="browser-frame__bar">
 							<span class="browser-dot"></span>
 							<span class="browser-dot"></span>
@@ -102,11 +110,49 @@ get_header();
 							<img src="/static/images/screenshots/client-proposal.jpg?v=2" srcset="/static/images/screenshots/client-proposal-800.jpg 361w, /static/images/screenshots/client-proposal.jpg 1600w" sizes="(max-width: 768px) 100vw, 900px" alt="Wordpress plugin Client Octopus proposal example" width="1600" height="3538" loading="lazy" />
 						</div>
 					</div>
+						<span class="screenshot-zoom-hint" aria-hidden="true"><iconify-icon icon="lucide:maximize-2" width="14" height="14"></iconify-icon> Click to enlarge</span>
+					</a>
 					<!-- <img src="/static/images/screenshots/client-proposal.jpg?v=1" alt="WP Mailblox editor" width="1920" height="1080" /> -->
 				</div>
 			</div>
 		</div>
 	</section>
+
+
+	<section class="section section--feature">
+		<div class="container animated-up">
+			<p class="section-eyebrow">Appearance</p>
+			<h2 class="section-heading">Make every proposal, invoice and email look like yours</h2>
+			<p class="section-lede">Choose your fonts and colours on one screen and watch them update on a sample proposal, invoice, email and client portal as you go. Nothing changes for your clients until you save, and it's included on every plan, including Free.</p>
+
+			<p class="section-lede">Your choices apply everywhere your clients look, so the proposal they read, the invoice they pay and the emails they receive always match.</p>
+		</div>
+	</section>
+
+
+	<section class="section section--feature pt-0">
+		<div class="container">
+			<div class="feature-showcase">
+				<div class="feature-showcase__intro animated-up">
+					<h3>Your brand, previewed live</h3>
+					<div class="feature-showcase__copy stack">
+						<p>Pick a heading and body font from fifteen families, set your text size, and choose the colours for your proposals, invoices, client portal and emails. Switch between the Proposal, Invoice, Email and Portal previews, on desktop or mobile, to see exactly what your client will see.</p>
+						<p>Every text colour is checked against the background it sits on, so a combination your clients can't read is adjusted for you. Add a second logo for dark backgrounds and set dark mode colours for your emails, so your brand still looks right on every device. Fonts are served from your own site, with no requests to Google.</p>
+					</div>
+				</div>
+				<div class="feature-showcase__media animated-up">
+					<a class="feature-showcase__frame js-screenshot-zoom" href="/static/images/screenshots/admin-appearance.jpg?v=1" data-type="image" aria-label="View full-size screenshot: Wordpress plugin Client Octopus appearance settings with live proposal preview">
+						<div class="browser-frame">
+							<div class="browser-frame__bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span></div>
+							<img src="/static/images/screenshots/admin-appearance.jpg?v=1" srcset="/static/images/screenshots/admin-appearance-800.jpg 800w, /static/images/screenshots/admin-appearance.jpg 1920w" sizes="(max-width: 768px) 100vw, 1300px" alt="Wordpress plugin Client Octopus appearance settings with live proposal preview" width="1920" height="1055" loading="lazy" />
+						</div>
+						<span class="screenshot-zoom-hint" aria-hidden="true"><iconify-icon icon="lucide:maximize-2" width="14" height="14"></iconify-icon> Click to enlarge</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
 
 	<section class="section section--feature bg-stone">
 		<div class="container animated-up">
@@ -128,14 +174,14 @@ get_header();
 					<p>Automatic payment tracking, receipt generation, and email notifications keep every stage of the payment lifecycle organised for both sides. If a payment is declined, expires, is cancelled, or needs extra verification from the client's bank, both of you are notified automatically instead of being left wondering what happened.</p>
 				</div>
 				<div class="feature__image animated-up">
-					<img src="/static/images/screenshots/client-payment-confirmed.jpg?v=1" srcset="/static/images/screenshots/client-payment-confirmed-800.jpg 714w, /static/images/screenshots/client-payment-confirmed.jpg 1675w" sizes="(max-width: 768px) 100vw, 900px" alt="Wordpress plugin Client Octopus payment confirmation" width="1675" height="2310" loading="lazy" />
+					<a class="feature__zoom js-screenshot-zoom" href="/static/images/screenshots/client-payment-confirmed.jpg?v=1" data-type="image" aria-label="View full-size screenshot: Wordpress plugin Client Octopus payment confirmation">
+						<img src="/static/images/screenshots/client-payment-confirmed.jpg?v=1" srcset="/static/images/screenshots/client-payment-confirmed-800.jpg 714w, /static/images/screenshots/client-payment-confirmed.jpg 1675w" sizes="(max-width: 768px) 100vw, 900px" alt="Wordpress plugin Client Octopus payment confirmation" width="1675" height="2310" loading="lazy" />
+						<span class="screenshot-zoom-hint" aria-hidden="true"><iconify-icon icon="lucide:maximize-2" width="14" height="14"></iconify-icon> Click to enlarge</span>
+					</a>
 				</div>
 			</div>
 		</div>
 	</section>
-
-
-
 
 
 	<section class="section section--feature">
@@ -162,31 +208,51 @@ get_header();
 					<p>On Pro and Agency, a "Pay Now" button creates a checkout session on demand with your active payment provider — Stripe or PayPal. Once the provider confirms payment, the invoice is automatically marked paid via webhook, with no manual reconciliation needed.</p>
 				</div>
 				<div class="feature__image animated-up">
-					<img src="/static/images/screenshots/client-invoice.jpg" alt="Wordpress plugin Client Octopus client-facing invoice page" width="1060" height="1059" loading="lazy" />
+					<a class="feature__zoom js-screenshot-zoom" href="/static/images/screenshots/client-invoice.jpg" data-type="image" aria-label="View full-size screenshot: Wordpress plugin Client Octopus client-facing invoice page">
+						<img src="/static/images/screenshots/client-invoice.jpg" alt="Wordpress plugin Client Octopus client-facing invoice page" width="1060" height="1059" loading="lazy" />
+						<span class="screenshot-zoom-hint" aria-hidden="true"><iconify-icon icon="lucide:maximize-2" width="14" height="14"></iconify-icon> Click to enlarge</span>
+					</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
 
-	<!-- ═══════════════════════════════════════════════════════════════════════════
-     CALL BOOKING & CALENDAR SYNC
-════════════════════════════════════════════════════════════════════════════════ -->
-
-	<section class="section section--feature">
+	<section class="section section--feature bg-stone">
 		<div class="container animated-up">
-			<p class="section-eyebrow">Call Booking</p>
-			<h2 class="section-heading">Let leads and clients book time with you directly</h2>
-			<p class="section-lede">Add the <code>[clientoctopus_booking_form]</code> shortcode to any page and visitors can book a call based on your configured weekly availability, buffer time between calls, minimum notice, and how far in advance someone's allowed to book. Available on <strong>Pro and Agency</strong>.</p>
-
-			<p class="section-lede">Both you and the client get a confirmation email with a calendar invite (<code>.ics</code> attachment) and a one-click "Add to Google Calendar" link, followed by a reminder an hour before the call. Manage every booking — view, search, cancel — from a dedicated Bookings screen.</p>
-
-			<p class="section-lede">Connect <strong>Google Calendar</strong>, <strong>Microsoft 365/Outlook</strong>, or <strong>Apple iCloud</strong> to sync both ways: existing events on your calendar automatically block matching slots in your availability (shown with their real event title), and every confirmed booking is pushed out to every connected calendar as a real event, including your meeting link — no manually adding calls to your calendar ever again.</p>
+			<p class="section-eyebrow">Client Portal</p>
+			<h2 class="section-heading">Give clients a professional portal they'll actually use</h2>
+			<p class="section-lede">Client Octopus includes a dedicated client portal where clients can view proposals, track project progress, upload files, review deliverables, download receipts, and stay connected throughout the entire project lifecycle.</p>
+			<p class="section-lede">Instead of relying on scattered email threads and shared folders, clients get one branded space to access everything related to their work, directly inside your WordPress site.</p>
 		</div>
 	</section>
 
 
-	<section class="section section--feature bg-stone">
+	<section class="section section--feature pt-0 bg-stone">
+		<div class="container">
+			<div class="feature-showcase">
+				<div class="feature-showcase__intro animated-up">
+					<h3>Everything clients need, in one place</h3>
+					<div class="feature-showcase__copy stack">
+						<p>Clients can log in to a clean, branded portal to review proposals, approve deliverables, send messages, access shared files, and manage payments without needing separate tools or accounts across multiple platforms.</p>
+						<p>The portal keeps communication, project activity, files, and approvals organised in one streamlined experience that feels modern, professional, and easy to use.</p>
+					</div>
+				</div>
+				<div class="feature-showcase__media animated-up">
+					<a class="feature-showcase__frame js-screenshot-zoom" href="/static/images/screenshots/client-dashboard.jpg?v=2" data-type="image" aria-label="View full-size screenshot: Wordpress plugin Client Octopus client dashboard">
+						<div class="browser-frame">
+							<div class="browser-frame__bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span></div>
+							<img src="/static/images/screenshots/client-dashboard.jpg?v=2" srcset="/static/images/screenshots/client-dashboard-800.jpg 800w, /static/images/screenshots/client-dashboard.jpg 1920w" sizes="(max-width: 768px) 100vw, 1300px" alt="Wordpress plugin Client Octopus client dashboard" width="1920" height="1197" loading="lazy" />
+						</div>
+						<span class="screenshot-zoom-hint" aria-hidden="true"><iconify-icon icon="lucide:maximize-2" width="14" height="14"></iconify-icon> Click to enlarge</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+	<section class="section section--feature">
 		<div class="container animated-up">
 			<p class="section-eyebrow">Projects</p>
 			<h2 class="section-heading">Keep every client project organised in one place</h2>
@@ -197,46 +263,24 @@ get_header();
 	</section>
 
 
-	<section class="section section--feature pt-0 bg-stone">
-		<div class="container">
-			<div class="feature__container feature__container-right">
-				<div class="feature__content stack animated-up">
-					<h3>Turn approved work into structured projects automatically</h3>
-					<p>Accepted proposals instantly become active projects with timelines, activity tracking, client messaging, file management, and status updates already connected. Your team and clients always know what's happening, what's been delivered, and what still needs attention.</p>
-
-					<p>Everything stays centralised, searchable, and tied to the original proposal and payment history, giving you a cleaner workflow and a more professional client experience.</p>
-				</div>
-				<div class="feature__image animated-up">
-					<img src="/static/images/screenshots/admin-project.jpg?v=1" srcset="/static/images/screenshots/admin-project-800.jpg 800w, /static/images/screenshots/admin-project.jpg 1920w" sizes="(max-width: 768px) 100vw, 900px" alt="Wordpress plugin Client Octopus project interface" width="1920" height="1493" loading="lazy" />
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-
-
-	<section class="section section--feature">
-		<div class="container animated-up">
-			<p class="section-eyebrow">Client Portal</p>
-			<h2 class="section-heading">Give clients a professional portal they'll actually use</h2>
-			<p class="section-lede">Client Octopus includes a dedicated client portal where clients can view proposals, track project progress, upload files, review deliverables, download receipts, and stay connected throughout the entire project lifecycle.</p>
-			<p class="section-lede">Instead of relying on scattered email threads and shared folders, clients get one branded space to access everything related to their work, directly inside your WordPress site.</p>
-		</div>
-	</section>
-
-
 	<section class="section section--feature pt-0">
 		<div class="container">
-			<div class="feature__container">
-				<div class="feature__content stack animated-up">
-					<h3>Everything your clients need in one secure place</h3>
-					<p>Clients can log in to a clean, branded portal to review proposals, approve deliverables, send messages, access shared files, and manage payments without needing separate tools or accounts across multiple platforms.</p>
-
-					<p>The portal keeps communication, project activity, files, and approvals organised in one streamlined experience that feels modern, professional, and easy to use.</p>
+			<div class="feature-showcase">
+				<div class="feature-showcase__intro animated-up">
+					<h3>Approved work becomes a project</h3>
+					<div class="feature-showcase__copy stack">
+						<p>Accepted proposals instantly become active projects with timelines, activity tracking, client messaging, file management, and status updates already connected. Your team and clients always know what's happening, what's been delivered, and what still needs attention.</p>
+						<p>Everything stays centralised, searchable, and tied to the original proposal and payment history, giving you a cleaner workflow and a more professional client experience.</p>
+					</div>
 				</div>
-				<div class="feature__image animated-up">
-					<img src="/static/images/screenshots/client-dashboard.jpg?v=2" srcset="/static/images/screenshots/client-dashboard-800.jpg 800w, /static/images/screenshots/client-dashboard.jpg 1920w" sizes="(max-width: 768px) 100vw, 900px" alt="Wordpress plugin Client Octopus client dashboard" width="1920" height="1197" loading="lazy" />
+				<div class="feature-showcase__media animated-up">
+					<a class="feature-showcase__frame js-screenshot-zoom" href="/static/images/screenshots/admin-project.jpg?v=1" data-type="image" aria-label="View full-size screenshot: Wordpress plugin Client Octopus project interface">
+						<div class="browser-frame">
+							<div class="browser-frame__bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span></div>
+							<img src="/static/images/screenshots/admin-project.jpg?v=1" srcset="/static/images/screenshots/admin-project-800.jpg 800w, /static/images/screenshots/admin-project.jpg 1920w" sizes="(max-width: 768px) 100vw, 1300px" alt="Wordpress plugin Client Octopus project interface" width="1920" height="1493" loading="lazy" />
+						</div>
+						<span class="screenshot-zoom-hint" aria-hidden="true"><iconify-icon icon="lucide:maximize-2" width="14" height="14"></iconify-icon> Click to enlarge</span>
+					</a>
 				</div>
 			</div>
 		</div>
@@ -256,7 +300,7 @@ get_header();
 
 	<section class="section section--feature pt-0 bg-stone">
 		<div class="container">
-			<div class="feature__container feature__container-right">
+			<div class="feature__container">
 				<div class="feature__content stack animated-up">
 					<h3>Professional communication without the constant follow-ups</h3>
 					<p>Clients automatically receive branded email notifications whenever proposals are viewed, payments are completed, files are shared, approvals are requested, or project statuses change, helping projects move forward without missed messages or confusion.</p>
@@ -264,12 +308,14 @@ get_header();
 					<p>For you, that means fewer manual emails, fewer “just checking in” conversations, and a smoother experience for everyone involved.</p>
 				</div>
 				<div class="feature__image animated-up">
-					<img src="/static/images/screenshots/client-email.jpg?v=2" srcset="/static/images/screenshots/client-email-800.jpg 791w, /static/images/screenshots/client-email.jpg 1675w" sizes="(max-width: 768px) 100vw, 900px" alt="Wordpress plugin Client Octopus email notification" width="1675" height="1858" loading="lazy" />
+					<a class="feature__zoom js-screenshot-zoom" href="/static/images/screenshots/client-email.jpg?v=2" data-type="image" aria-label="View full-size screenshot: Wordpress plugin Client Octopus email notification">
+						<img src="/static/images/screenshots/client-email.jpg?v=2" srcset="/static/images/screenshots/client-email-800.jpg 791w, /static/images/screenshots/client-email.jpg 1675w" sizes="(max-width: 768px) 100vw, 900px" alt="Wordpress plugin Client Octopus email notification" width="1675" height="1858" loading="lazy" />
+						<span class="screenshot-zoom-hint" aria-hidden="true"><iconify-icon icon="lucide:maximize-2" width="14" height="14"></iconify-icon> Click to enlarge</span>
+					</a>
 				</div>
 			</div>
 		</div>
 	</section>
-
 
 
 	<section class="section section--feature">
@@ -285,15 +331,22 @@ get_header();
 
 	<section class="section section--feature pt-0">
 		<div class="container">
-			<div class="feature__container">
-				<div class="feature__content stack animated-up">
-					<h3>Track revenue, proposal performance, and business growth in real time</h3>
-					<p>View revenue over time, proposal conversion rates, average close times, recent activity, and proposal performance through a clean analytics dashboard with filters for this week, month, or year.</p>
-
-					<p>Client Octopus also lets you export reporting data as CSV files, making it easy to share insights, analyse performance externally, or keep records for your business reporting workflows.</p>
+			<div class="feature-showcase">
+				<div class="feature-showcase__intro animated-up">
+					<h3>See how your business is growing</h3>
+					<div class="feature-showcase__copy stack">
+						<p>View revenue over time, proposal conversion rates, average close times, recent activity, and proposal performance through a clean analytics dashboard with filters for this week, month, or year.</p>
+						<p>Client Octopus also lets you export reporting data as CSV files, making it easy to share insights, analyse performance externally, or keep records for your business reporting workflows.</p>
+					</div>
 				</div>
-				<div class="feature__image animated-up">
-					<img src="/static/images/screenshots/admin-analytics.jpg?v=1" srcset="/static/images/screenshots/admin-analytics-800.jpg 800w, /static/images/screenshots/admin-analytics.jpg 1920w" sizes="(max-width: 768px) 100vw, 900px" alt="Wordpress plugin Client Octopus analytics interface" width="1920" height="1663" loading="lazy" />
+				<div class="feature-showcase__media animated-up">
+					<a class="feature-showcase__frame js-screenshot-zoom" href="/static/images/screenshots/admin-analytics.jpg?v=1" data-type="image" aria-label="View full-size screenshot: Wordpress plugin Client Octopus analytics interface">
+						<div class="browser-frame">
+							<div class="browser-frame__bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span></div>
+							<img src="/static/images/screenshots/admin-analytics.jpg?v=1" srcset="/static/images/screenshots/admin-analytics-800.jpg 800w, /static/images/screenshots/admin-analytics.jpg 1920w" sizes="(max-width: 768px) 100vw, 1300px" alt="Wordpress plugin Client Octopus analytics interface" width="1920" height="1663" loading="lazy" />
+						</div>
+						<span class="screenshot-zoom-hint" aria-hidden="true"><iconify-icon icon="lucide:maximize-2" width="14" height="14"></iconify-icon> Click to enlarge</span>
+					</a>
 				</div>
 			</div>
 		</div>
@@ -313,18 +366,27 @@ get_header();
 
 	<section class="section section--feature pt-0 bg-stone">
 		<div class="container">
-			<div class="feature__container feature__container-right">
-				<div class="feature__content stack animated-up">
-					<h3>Automate your client workflow end-to-end</h3>
-					<p>Trigger real-time webhooks when proposals are sent, viewed, accepted, or declined, when payments are completed, or when projects are created and updated. Connect Client Octopus to tools like Zapier, CRMs, project management platforms, spreadsheets, and internal systems to automate your entire workflow.</p>
-					<p>With flexible event-based automation, Client Octopus becomes the central source of truth for your entire client workflow, powering everything from onboarding to delivery without manual updates.</p>
+			<div class="feature-showcase">
+				<div class="feature-showcase__intro animated-up">
+					<h3>Automate your workflow end to end</h3>
+					<div class="feature-showcase__copy stack">
+						<p>Trigger real-time webhooks when proposals are sent, viewed, accepted, or declined, when payments are completed, or when projects are created and updated. Connect Client Octopus to tools like Zapier, CRMs, project management platforms, spreadsheets, and internal systems to automate your entire workflow.</p>
+						<p>With flexible event-based automation, Client Octopus becomes the central source of truth for your entire client workflow, powering everything from onboarding to delivery without manual updates.</p>
+					</div>
 				</div>
-				<div class="feature__image animated-up">
-					<img src="/static/images/screenshots/admin-webhooks.jpg?v=1" srcset="/static/images/screenshots/admin-webhooks-800.jpg 800w, /static/images/screenshots/admin-webhooks.jpg 1920w" sizes="(max-width: 768px) 100vw, 900px" alt="Wordpress plugin Client Octopus webhooks interface" width="1920" height="1107" loading="lazy" />
+				<div class="feature-showcase__media animated-up">
+					<a class="feature-showcase__frame js-screenshot-zoom" href="/static/images/screenshots/admin-webhooks.jpg?v=1" data-type="image" aria-label="View full-size screenshot: Wordpress plugin Client Octopus webhooks interface">
+						<div class="browser-frame">
+							<div class="browser-frame__bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span></div>
+							<img src="/static/images/screenshots/admin-webhooks.jpg?v=1" srcset="/static/images/screenshots/admin-webhooks-800.jpg 800w, /static/images/screenshots/admin-webhooks.jpg 1920w" sizes="(max-width: 768px) 100vw, 1300px" alt="Wordpress plugin Client Octopus webhooks interface" width="1920" height="1107" loading="lazy" />
+						</div>
+						<span class="screenshot-zoom-hint" aria-hidden="true"><iconify-icon icon="lucide:maximize-2" width="14" height="14"></iconify-icon> Click to enlarge</span>
+					</a>
 				</div>
 			</div>
 		</div>
 	</section>
+
 
 	<section class="section section--cta-strip section--gradient">
 		<div class="container animated-up">
