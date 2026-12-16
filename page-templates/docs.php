@@ -368,7 +368,7 @@ $docs_start = [
 				<?php $docs_crumb('proposals'); ?>
 				<h2>Proposals</h2>
 				<?php $docs_badges('proposals'); ?>
-				<p>Proposals are the core workflow in Client Octopus. Each proposal has a unique shareable link that clients open without needing a WordPress account.</p>
+				<p>Proposals are the core workflow in Client Octopus. Each proposal has a unique shareable link that clients open without needing a WordPress account. For an overview, see <a href="/wordpress-proposals">proposals in Client Octopus</a>.</p>
 
 				<h3 class="h4">Lifecycle</h3>
 				<p>A proposal moves through the following statuses:</p>
@@ -476,7 +476,7 @@ $docs_start = [
 				<?php $docs_crumb('invoices'); ?>
 				<h2>Invoices</h2>
 				<?php $docs_badges('invoices'); ?>
-				<p>Standalone invoices are separate from proposals and available on <strong>every plan</strong>, including Free. Use them when you need to bill a client directly without going through the proposal workflow.</p>
+				<p>Standalone invoices are separate from proposals and available on <strong>every plan</strong>, including Free. Use them when you need to bill a client directly without going through the proposal workflow. For an overview, see <a href="/wordpress-invoicing">invoicing in Client Octopus</a>.</p>
 
 				<h3 class="h4">Creating and sending an invoice</h3>
 				<p>Go to <strong>Client Octopus &rarr; Invoices &rarr; New Invoice</strong>. Assign a client, add line items, and optionally apply a discount and VAT. Each invoice is auto-numbered (<code>INV-0001</code>, <code>INV-0002</code>, &hellip;). Click <strong>Send</strong> to email the client a link to their invoice — no WordPress account required to view it. Saving keeps you in the editor so you can carry on working, rather than sending you back to the invoice list.</p>
@@ -616,7 +616,7 @@ CHECKOUT.ORDER.VOIDED</code></pre>
 				<?php $docs_crumb('accounting'); ?>
 				<h2>Accounting &amp; Xero</h2>
 				<?php $docs_badges('accounting'); ?>
-				<p>Get your invoices into your accounting system without retyping them. Every plan can export invoices as a file your accounting software imports. On <strong>Agency</strong>, you can also connect Xero and send invoices to it directly.</p>
+				<p>Get your invoices into your accounting system without retyping them. Every plan can export invoices as a file your accounting software imports. On <strong>Agency</strong>, you can also connect Xero and send invoices to it directly. For an overview, see <a href="/xero-integration">the Xero integration</a>.</p>
 
 				<h3 class="h4">Setting up your codes</h3>
 				<p>Go to <strong>Client Octopus &rarr; Settings &rarr; Accounting</strong>. For each VAT rate your invoices actually use, enter the tax code your accounting system uses for it, then enter the account your sales post to. Only the rates found on your own invoices are listed.</p>
@@ -648,7 +648,7 @@ CHECKOUT.ORDER.VOIDED</code></pre>
 				<?php $docs_crumb('client-portal'); ?>
 				<h2>Client Portal</h2>
 				<?php $docs_badges('client-portal'); ?>
-				<p>The client portal is a set of pages hosted on your WordPress site where clients can review proposals, track payments, and (on Agency) interact with their projects. It is available on Pro and Agency plans.</p>
+				<p>The client portal is a set of pages hosted on your WordPress site where clients can review proposals, track payments, and (on Agency) interact with their projects. It is available on Pro and Agency plans. For an overview, see <a href="/wordpress-client-portal">the client portal</a>.</p>
 
 				<h3 class="h4">How clients log in</h3>
 				<p>Client Octopus uses <strong>magic links</strong>. When a proposal is accepted, the client receives an email with a one-time login link. Clicking it authenticates them and redirects to the portal dashboard. Links are single-use and expire after 24 hours. Clients can optionally set a password for future logins.</p>

@@ -86,3 +86,40 @@
 	&--no  { color: var(--color-indigo); }
 	&--yes { color: var(--color-indigo); }
 }
+// Plan badges on feature-page cards: styled like the pricing "Most popular" pill
+// Colours stay the same as the docs plan badges (_badges.scss)
+.card .badge--plan {
+	font-size: var(--size-300);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	padding: 0.35em 1em;
+	border-radius: 99px;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+// A plan badge placed directly in a card (the "What each plan includes" cards)
+// sits on the card's top edge, centred, like the pricing "Most popular" pill
+.card:has(> .badge--plan) {
+	position: relative;
+	padding-top: clamp(2rem, 3.5vw, 3rem);
+
+	> .badge--plan {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		margin: 0;
+
+		+ * {
+			margin-top: 0;
+		}
+	}
+}
+
+// Room above the grid so the top pills aren't clipped against the section above
+.card-grid:has(> .card > .badge--plan) {
+	row-gap: 2.5rem;
+	padding-top: 0.75rem;
+}

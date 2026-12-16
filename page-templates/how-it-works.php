@@ -69,6 +69,10 @@ get_header();
 			<p class="section-lede">Client Octopus handles the entire proposal lifecycle for you, from draft to payment, with built-in tracking, automated notifications, Stripe or PayPal integration, and seamless project creation when work is approved.</p>
 
 			<p class="section-lede">Pricing isn't limited to a single flat total either. Switch a proposal to <strong>Package Selector</strong> pricing to offer unlimited tiers — each with its own line items — plus optional add-ons, and let the client pick what fits as the total recalculates live. Or set a proposal to <strong>Recurring billing</strong> instead of a one-off payment, and the moment it's accepted, Client Octopus automatically creates a Recurring Invoice profile to handle billing from there on.</p>
+
+			<div class="section-cta">
+				<a class="button button--ghost" href="/wordpress-proposals">Explore proposals</a>
+			</div>
 		</div>
 	</section>
 
@@ -194,7 +198,11 @@ get_header();
 
 			<p class="section-lede">Bill the same client on a schedule? Set up a recurring profile — weekly, monthly, quarterly, or yearly — and Client Octopus generates and sends a fresh invoice automatically every cycle, with each one still paid individually through the same Pay Now flow by default.</p>
 
-			<p class="section-lede">On Pro and Agency, opt a recurring profile into <strong>Auto-charge</strong> instead, and Client Octopus charges the client's saved Stripe or PayPal payment method automatically each cycle — no Pay Now link needed. The first invoice is always paid manually to securely save the payment method; if a later charge fails, the client is notified and it's retried automatically, with the profile pausing itself for you to follow up after repeated failures.</p>
+			<p class="section-lede">On Pro and Agency, opt a recurring profile into <strong>Auto-charge</strong> instead, and Client Octopus charges the client's saved Stripe or PayPal payment method automatically each cycle — no Pay Now link needed. The first invoice is always paid manually to securely save the payment method; if a later charge fails, the client is notified and it's retried automatically, with the profile pausing itself for you to follow up after repeated failures. Use Xero? On Agency, <a href="/xero-integration">invoices can be sent straight to Xero</a>.</p>
+
+			<div class="section-cta">
+				<a class="button button--ghost" href="/wordpress-invoicing">Explore invoicing</a>
+			</div>
 		</div>
 	</section>
 
@@ -224,6 +232,10 @@ get_header();
 			<h2 class="section-heading">Give clients a professional portal they'll actually use</h2>
 			<p class="section-lede">Client Octopus includes a dedicated client portal where clients can view proposals, track project progress, upload files, review deliverables, download receipts, and stay connected throughout the entire project lifecycle.</p>
 			<p class="section-lede">Instead of relying on scattered email threads and shared folders, clients get one branded space to access everything related to their work, directly inside your WordPress site.</p>
+
+			<div class="section-cta">
+				<a class="button button--ghost" href="/wordpress-client-portal">Explore the client portal</a>
+			</div>
 		</div>
 	</section>
 

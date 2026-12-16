@@ -25,10 +25,25 @@
 	grid-template-columns: 1fr;
 	gap: 2.5rem;
 
+	// Tablet: brand across the top, four link columns beneath
 	@screen md {
-		grid-template-columns: 1.5fr 1fr 1fr 1fr;
-		gap: 3rem;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 3rem 2rem;
 		align-items: start;
+
+		.site-footer__brand {
+			grid-column: 1 / -1;
+		}
+	}
+
+	// Desktop: brand plus four link columns in one row
+	@screen lg {
+		grid-template-columns: 1.5fr repeat(4, 1fr);
+		gap: 3rem;
+
+		.site-footer__brand {
+			grid-column: auto;
+		}
 	}
 }
 

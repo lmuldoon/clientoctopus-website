@@ -125,7 +125,7 @@ get_header();
 				<div class="feature-cell feature-cell--stone">
 					<div class="feature-cell__tentacle" aria-hidden="true"><?php include_asset('static/tentacle.svg'); ?></div>
 					<h3>Looks like you hired a designer.</h3>
-					<p>Pick your fonts and colours once and see them live on your proposals, invoices, emails and client portal. Every page your client sees matches your brand.</p>
+					<p>Pick your fonts and colours once and see them live on your proposals, invoices, emails and <a href="/wordpress-client-portal">client portal</a>. Every page your client sees matches your brand.</p>
 				</div>
 
 				<div class="feature-cell feature-cell--grey">
@@ -249,7 +249,7 @@ get_header();
 						<li><span class="cf-check"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span> Approval workflows</li>
 						<li><span class="cf-check"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span> Client messaging</li>
 						<li><span class="cf-check"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span> File uploads</li>
-						<li><span class="cf-check"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span> Xero sync</li>
+						<li><span class="cf-check"><iconify-icon icon="lucide:check" width="12" height="12"></iconify-icon></span> <a href="/xero-integration">Xero sync</a></li>
 					</ul>
 					<a class="button button--ghost plan-button" data-plan-id="48156" style="width:100%; justify-content:center;" href="#">Get Agency</a>
 				</div>

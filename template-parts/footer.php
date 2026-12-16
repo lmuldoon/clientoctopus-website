@@ -45,6 +45,16 @@ global $meta;
 				</div>
 
 				<div class="site-footer__col">
+					<span class="site-footer__col-title">Features</span>
+					<ul>
+						<li><a href="/wordpress-client-portal">Client portal</a></li>
+						<li><a href="/wordpress-invoicing">Invoicing</a></li>
+						<li><a href="/wordpress-proposals">Proposals</a></li>
+						<li><a href="/xero-integration">Xero integration</a></li>
+					</ul>
+				</div>
+
+				<div class="site-footer__col">
 					<span class="site-footer__col-title">Resources</span>
 					<ul>
 						<li><a href="/docs">Documentation</a></li>
