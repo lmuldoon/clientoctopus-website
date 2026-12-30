@@ -13,33 +13,35 @@
 		text-decoration: none;
 		font-size: var(--size-300);
 		transition: color 0.15s ease;
-
+		display:block;
 		&:hover {
 			color: var(--color-indigo);
 		}
 	}
 }
 
+// --footer-cols is set inline by footer.php: 4 link columns, or 5 once the
+// "Who it's for" pages exist.
 .site-footer__inner {
 	display: grid;
-	grid-template-columns: 1fr;
-	gap: 2.5rem;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 2.5rem 1.5rem;
 
-	// Tablet: brand across the top, four link columns beneath
-	@screen md {
-		grid-template-columns: repeat(4, 1fr);
-		gap: 3rem 2rem;
-		align-items: start;
-
-		.site-footer__brand {
-			grid-column: 1 / -1;
-		}
+	.site-footer__brand {
+		grid-column: 1 / -1;
 	}
 
-	// Desktop: brand plus four link columns in one row
+	// Tablet: brand across the top, link columns beneath
+	@screen md {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 3rem 2rem;
+		align-items: start;
+	}
+
+	// Desktop: brand plus every link column in one row
 	@screen lg {
-		grid-template-columns: 1.5fr repeat(4, 1fr);
-		gap: 3rem;
+		grid-template-columns: 1.4fr repeat(var(--footer-cols, 4), 1fr);
+		gap: 3rem 2rem;
 
 		.site-footer__brand {
 			grid-column: auto;

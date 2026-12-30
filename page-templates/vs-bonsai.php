@@ -78,7 +78,7 @@ get_header();
 			<p class="section-lede">Bonsai is a hosted SaaS platform — your proposals, contracts, and client records live on Bonsai's servers, accessed through a separate login. Client Octopus is a WordPress plugin: everything lives in your own WordPress database, on the site you already run.</p>
 
 			<h3 class="section-subheading">Time tracking</h3>
-			<p class="section-lede">Time tracking is one of Bonsai's best-known features, included from its cheapest tier. Client Octopus added time tracking in late 2026 (Pro and Agency) — start a timer from the WordPress toolbar or log time manually, assign it to a client, and bill it onto an invoice with automatic quantity-and-rate line items. Newer than Bonsai's, but built to the same end: turning tracked hours into an invoice without re-entering them.</p>
+			<p class="section-lede">Time tracking is one of Bonsai's best-known features, included from its cheapest tier. Client Octopus added <a href="/wordpress-time-tracking">time tracking</a> in late 2026 (Pro and Agency) — start a timer from the WordPress toolbar or log time manually, assign it to a client, and bill it onto an invoice with automatic quantity-and-rate line items. Newer than Bonsai's, but built to the same end: turning tracked hours into an invoice without re-entering them.</p>
 
 			<h3 class="section-subheading">Branding</h3>
 			<p class="section-lede">Bonsai shows its own branding to your clients until you reach the Premium tier ($29&ndash;39/month). Client Octopus's equivalent credit is off by default on every plan, including Free — you only see it if you deliberately opt in under Settings &rarr; General.</p>
@@ -226,6 +226,9 @@ get_header();
 
 		</div>
 	</section>
+
+	<?php get_template_part( 'related-links' ); ?>
+
 
 	<!-- ─── CTA ─────────────────────────────────────────────────────── -->
 

@@ -129,12 +129,12 @@ $is_single_page = strpos($meta->slug, 'news/') === 0;
 					<nav class="site-nav--desktop" aria-label="Main navigation">
 						<ul class="site-menu">
 							<li><a class="site-menu__link<?php echo $meta->slug === 'how-it-works' ? ' is-active' : ''; ?>" href="/how-it-works">How it works</a></li>
-							<li><a class="site-menu__link" href="/#pricing">Pricing</a></li>
+							<li><a class="site-menu__link<?php echo $meta->slug === 'pricing' ? ' is-active' : ''; ?>" href="/pricing">Pricing</a></li>
 							<li><a class="site-menu__link" href="/#faq">FAQ</a></li>
 							<li><a class="site-menu__link<?php echo $meta->slug === 'whats-next' ? ' is-active' : ''; ?>" href="/whats-next">What's next</a></li>
 							<li><a class="site-menu__link<?php echo $meta->slug === 'docs' ? ' is-active' : ''; ?>" href="/docs">Docs</a></li>
 							<li><a class="site-menu__link<?php echo $meta->slug === 'changelog' ? ' is-active' : ''; ?>" href="/changelog">Changelog</a></li>
-							<li><a class="button button--nav" href="/#pricing">Get Started</a></li>
+							<li><a class="button button--nav" href="/pricing">Get Started</a></li>
 						</ul>
 					</nav>
 
@@ -154,13 +154,13 @@ $is_single_page = strpos($meta->slug, 'news/') === 0;
 		<ul class="site-menu">
 			<li><a class="site-menu__link<?php echo $meta->slug === 'how-it-works' ? ' is-active' : ''; ?>" href="/how-it-works">How it works</a></li>
 			<li><a class="site-menu__link" href="/#features">Features</a></li>
-			<li><a class="site-menu__link" href="/#pricing">Pricing</a></li>
+			<li><a class="site-menu__link<?php echo $meta->slug === 'pricing' ? ' is-active' : ''; ?>" href="/pricing">Pricing</a></li>
 			<li><a class="site-menu__link" href="/#faq">FAQ</a></li>
 			<li><a class="site-menu__link<?php echo $meta->slug === 'whats-next' ? ' is-active' : ''; ?>" href="/whats-next">What's next</a></li>
 			<li><a class="site-menu__link<?php echo $meta->slug === 'docs' ? ' is-active' : ''; ?>" href="/docs">Docs</a></li>
 			<li><a class="site-menu__link<?php echo $meta->slug === 'changelog' ? ' is-active' : ''; ?>" href="/changelog">Changelog</a></li>
 		</ul>
-		<a class="button button--nav" href="/#pricing">Get Started</a>
+		<a class="button button--nav" href="/pricing">Get Started</a>
 	</nav>
 
 	<main id="maincontent" class="site-main" role="main">

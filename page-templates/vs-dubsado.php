@@ -81,7 +81,7 @@ get_header();
 			<p class="section-lede">Both let you accept card payments at standard processing rates — Dubsado through Dubsado Payments (powered by Stripe, 2.9% + 30&cent; for US cards), Client Octopus through your own connected Stripe or PayPal account. The practical difference is ownership: with Client Octopus, it's your Stripe or PayPal account directly, not a processor tied to the platform.</p>
 
 			<h3 class="section-subheading">Automation and scheduling</h3>
-			<p class="section-lede">Dubsado's automated workflows and advanced scheduling are genuinely mature, but only available on the $55/month Premier plan. Client Octopus includes automated proposal reminders on every plan, including Free, and call booking with two-way Google/Microsoft/Apple Calendar sync from the $9.99/month Pro plan.</p>
+			<p class="section-lede">Dubsado's automated workflows and advanced scheduling are genuinely mature, but only available on the $55/month Premier plan. Client Octopus includes automated proposal reminders on every plan, including Free, and <a href="/wordpress-client-booking">call booking</a> with two-way Google/Microsoft/Apple Calendar sync from the $9.99/month Pro plan.</p>
 
 			<h3 class="section-subheading">Team members</h3>
 			<p class="section-lede">Dubsado includes 3 free users, then charges $25/month for 4&ndash;10 users, scaling up to $60/month for larger teams. Client Octopus's Agency plan ($24.99/month) includes 10 team seats in the price, with no separate per-user billing to calculate.</p>
@@ -254,6 +254,9 @@ get_header();
 
 		</div>
 	</section>
+
+	<?php get_template_part( 'related-links' ); ?>
+
 
 	<!-- ─── CTA ─────────────────────────────────────────────────────── -->
 

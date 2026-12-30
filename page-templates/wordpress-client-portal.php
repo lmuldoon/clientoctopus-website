@@ -53,7 +53,7 @@ get_header();
 
 				<div class="hero__actions">
 					<a class="button button--primary plan-button" data-plan-id="48154" href="#">Get Client Octopus free</a>
-					<a class="button button--ghost button--white" href="/#pricing">See pricing</a>
+					<a class="button button--ghost button--white" href="/pricing">See pricing</a>
 				</div>
 
 			</div>
@@ -69,7 +69,7 @@ get_header();
 		<div class="container animated-up">
 			<p class="section-eyebrow">Client Portal</p>
 			<h2 class="section-heading">Everything your client needs, on your own website</h2>
-			<p class="section-lede">Most client portals live on someone else's platform, with their branding and their login. Client Octopus adds a portal to the WordPress site you already own, so clients come to you, see your brand and find everything about their work in one place.</p>
+			<p class="section-lede">Most client portals (<a href="/what-is-a-client-portal">what is a client portal?</a>) live on someone else's platform, with their branding and their login. Client Octopus adds a portal to the WordPress site you already own, so clients come to you, see your brand and find everything about their work in one place.</p>
 		</div>
 	</section>
 
@@ -313,6 +313,9 @@ get_header();
 			</div>
 		</div>
 	</section>
+
+
+	<?php get_template_part( 'related-links' ); ?>
 
 
 	<!-- ─── CTA ─────────────────────────────────────────────────────── -->

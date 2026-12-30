@@ -200,3 +200,4 @@ $(window).on('scroll', debounce(function () {
 
 	$(window).on('load scroll', updateActiveNav);
 })(jQuery);
+import './scripts/copy-template';

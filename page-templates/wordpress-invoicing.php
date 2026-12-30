@@ -53,7 +53,7 @@ get_header();
 
 				<div class="hero__actions">
 					<a class="button button--primary plan-button" data-plan-id="48154" href="#">Get Client Octopus free</a>
-					<a class="button button--ghost button--white" href="/#pricing">See pricing</a>
+					<a class="button button--ghost button--white" href="/pricing">See pricing</a>
 				</div>
 
 			</div>
@@ -78,7 +78,7 @@ get_header();
 			<div class="feature__container">
 				<div class="feature__content stack animated-up">
 					<h3>From sent to paid, without the chasing</h3>
-					<p>Bill a line as a single amount, or as a quantity and a rate for hourly, day-rate and per-unit work. Add a discount and VAT, or tick Set VAT per line to mix standard-rated and zero-rated items on one invoice. Your VAT registration number and your client's billing details are filled in for you.</p>
+					<p>Bill a line as a single amount, or as a quantity and a rate for hourly, day-rate and per-unit work. Add a discount and VAT, or tick Set VAT per line to mix standard-rated and zero-rated items on one invoice. Your VAT registration number and your client's billing details are filled in for you. Not sure what to include? See our <a href="/templates/freelance-invoice">freelance invoice template</a>.</p>
 					<p>When a payment is confirmed, the invoice is marked paid and your client gets a receipt. Unpaid invoices turn Overdue on their own, and an automatic reminder can follow up after however many days you choose.</p>
 				</div>
 				<div class="feature__image animated-up">
@@ -106,7 +106,7 @@ get_header();
 
 				<div class="card card--before stack">
 					<span class="card__title text-indigo">Recurring invoices</span>
-					<p>Bill a client weekly, monthly, quarterly or yearly and a fresh invoice is generated and sent on schedule. On Pro and Agency, turn on Auto-charge to take payment from the client's saved card each cycle.</p>
+					<p>Bill a client weekly, monthly, quarterly or yearly and a fresh invoice is generated and sent on schedule. On Pro and Agency, turn on Auto-charge to take payment from the client's saved card each cycle. <a href="/wordpress-recurring-invoices">More on recurring invoices</a>.</p>
 					<div><span class="badge badge--plan badge--free">Free</span> <span class="badge badge--plan badge--pro">Pro</span> <span class="badge badge--plan badge--agency">Agency</span></div>
 				</div>
 
@@ -118,7 +118,7 @@ get_header();
 
 				<div class="card card--before stack">
 					<span class="card__title text-indigo">Billing tracked time</span>
-					<p>Track time against a client, then add the unbilled hours to a draft invoice as quantity and rate lines. Hours are never billed twice, and cancelling the invoice hands them back as unbilled.</p>
+					<p><a href="/wordpress-time-tracking">Track time</a> against a client, then add the unbilled hours to a draft invoice as quantity and rate lines. Hours are never billed twice, and cancelling the invoice hands them back as unbilled.</p>
 					<div><span class="badge badge--plan badge--pro">Pro</span> <span class="badge badge--plan badge--agency">Agency</span></div>
 				</div>
 
@@ -135,7 +135,7 @@ get_header();
 		<div class="container animated-up">
 			<p class="section-eyebrow">Accounting</p>
 			<h2 class="section-heading">Get invoices into your books without retyping them</h2>
-			<p class="section-lede">Every plan can export invoices as a file your accounting system can import, with a row for every invoice line and the tax code and account code each line needs. Map your VAT rates to your accounting codes once, and an invoice using a rate you have not mapped is left out rather than exported with a guess.</p>
+			<p class="section-lede">Every plan can export invoices as a file your accounting system can import, with a row for every invoice line and the tax code and account code each line needs. Map your VAT rates to your accounting codes once, and an invoice using a rate you have not mapped is left out rather than exported with a guess. Selling to businesses in Germany, France or, from 2029, the UK? Read our guide to <a href="/e-invoicing-for-freelancers">e-invoicing for freelancers</a>.</p>
 			<p class="section-lede">On the Agency plan, connect Xero and send invoices straight to it as drafts for you to approve. <a href="/xero-integration">See how the Xero integration works</a>.</p>
 		</div>
 	</section>
@@ -164,7 +164,7 @@ get_header();
 				<div class="card card--before stack">
 					<span class="badge badge--plan badge--pro">Pro</span>
 					<ul class="card-list">
-						<li>Pay Now through Stripe or PayPal</li>
+						<li>Pay Now through <a href="/wordpress-stripe-paypal-payments">Stripe or PayPal</a></li>
 						<li>Auto-charge for recurring invoices</li>
 						<li>Bill tracked time onto invoices</li>
 					</ul>
@@ -218,6 +218,9 @@ get_header();
 			</div>
 		</div>
 	</section>
+
+
+	<?php get_template_part( 'related-links' ); ?>
 
 
 	<!-- ─── CTA ─────────────────────────────────────────────────────── -->

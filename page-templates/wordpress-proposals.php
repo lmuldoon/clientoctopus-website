@@ -53,7 +53,7 @@ get_header();
 
 				<div class="hero__actions">
 					<a class="button button--primary plan-button" data-plan-id="48154" href="#">Get Client Octopus free</a>
-					<a class="button button--ghost button--white" href="/#pricing">See pricing</a>
+					<a class="button button--ghost button--white" href="/pricing">See pricing</a>
 				</div>
 
 			</div>
@@ -78,7 +78,7 @@ get_header();
 			<div class="feature__container">
 				<div class="feature__content stack animated-up">
 					<h3>Start from a template, make it yours</h3>
-					<p>Pick a template and fill in the details. The editor has headings, subheadings, text, lists, images, callouts for deadlines and exclusions, dividers and a terms and conditions block that prints as proper small print. Move any block, including pricing, wherever you want it.</p>
+					<p>Pick a template, such as the <a href="/templates/web-design-proposal">Web Design proposal template</a>, and fill in the details. The editor has headings, subheadings, text, lists, images, callouts for deadlines and exclusions, dividers and a terms and conditions block that prints as proper small print. Move any block, including pricing, wherever you want it.</p>
 					<p>Wrap a word in double asterisks to make it bold, or start a line with a dash for a bullet. On Pro and Agency, highlight any text and let AI improve it, shorten it or draft a section from a brief.</p>
 				</div>
 				<div class="feature__image animated-up">
@@ -144,8 +144,8 @@ get_header();
 			<div class="feature__container feature__container-right">
 				<div class="feature__content stack animated-up">
 					<h3>A signature you can rely on</h3>
-					<p>To accept, the client types their full legal name and confirms. Their name, the time and the device they signed from are recorded, with a fingerprint of the proposal exactly as it stood. Signed proposals are locked, so the record always matches what was agreed.</p>
-					<p>On Pro and Agency, the client can pay a deposit or the full amount through Stripe or PayPal as they accept. Proposals work on any device, and clients can download a PDF copy for their records.</p>
+					<p>To accept, the client types their full legal name and confirms. Their name, the time and the device they signed from are recorded, with a fingerprint of the proposal exactly as it stood. Signed proposals are locked, so the record always matches what was agreed. <a href="/wordpress-e-signature-proposals">How e-signatures work</a>.</p>
+					<p>On Pro and Agency, the client can pay a deposit or the full amount through <a href="/wordpress-stripe-paypal-payments">Stripe or PayPal</a> as they accept. Proposals work on any device, and clients can download a PDF copy for their records.</p>
 				</div>
 				<div class="feature__image animated-up">
 					<a class="feature__zoom js-screenshot-zoom" href="/static/images/screenshots/client-proposal.jpg?v=2" data-type="image" aria-label="View full-size screenshot: Client Octopus proposal as the client sees it">
@@ -280,6 +280,9 @@ get_header();
 			</div>
 		</div>
 	</section>
+
+
+	<?php get_template_part( 'related-links' ); ?>
 
 
 	<!-- ─── CTA ─────────────────────────────────────────────────────── -->

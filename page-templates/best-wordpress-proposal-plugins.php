@@ -154,6 +154,9 @@ get_header();
 		</div>
 	</section>
 
+	<?php get_template_part( 'related-links' ); ?>
+
+
 	<section class="section section--cta-strip section--gradient">
 		<div class="container animated-up">
 			<h2>Want to try the WordPress-native option?</h2>

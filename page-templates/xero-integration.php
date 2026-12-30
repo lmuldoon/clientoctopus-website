@@ -53,7 +53,7 @@ get_header();
 
 				<div class="hero__actions">
 					<a class="button button--primary plan-button" data-plan-id="48154" href="#">Get Client Octopus free</a>
-					<a class="button button--ghost button--white" href="/#pricing">See pricing</a>
+					<a class="button button--ghost button--white" href="/pricing">See pricing</a>
 				</div>
 
 			</div>
@@ -189,6 +189,9 @@ get_header();
 	</section>
 
 
+	<?php get_template_part( 'related-links' ); ?>
+
+
 	<!-- ─── CTA ─────────────────────────────────────────────────────── -->
 
 	<section class="section section--cta-strip section--gradient">
@@ -197,7 +200,7 @@ get_header();
 			<p>Start free with invoicing and the accounting export, then connect Xero on the Agency plan.</p>
 			<div class="cta-strip__actions">
 				<a class="button button--primary plan-button" data-plan-id="48154" href="#">Get Client Octopus free</a>
-				<a class="button button--ghost button--white" href="/#pricing">See pricing</a>
+				<a class="button button--ghost button--white" href="/pricing">See pricing</a>
 			</div>
 		</div>
 	</section>

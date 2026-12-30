@@ -24,6 +24,7 @@ function _load_include( $file ) {
 
 _load_include( 'class-PageMeta' );
 _load_include( 'templateFunctions' );
+_load_include( 'sitePages' );
 
 // Load a global instance of the meta class
 global $meta;

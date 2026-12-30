@@ -1,0 +1,170 @@
+/**
+ * "Keep exploring": related pages, before each page's CTA strip.
+ * template-parts/related-links.php (the /templates hub uses the same links)
+ *
+ * A plain index: hairline rules between entries, a small label, the title
+ * with an arrow after it, one line of summary. No boxes, no colour coding.
+ */
+
+// Always the opposite colour to the section above it, so the alternating
+// backgrounds hold whatever the page ends on.
+.related-links {
+	text-align: center;
+	background: var(--bg-stone);
+
+	.bg-stone + & {
+		background: var(--color-white);
+	}
+}
+
+.related-links__grid {
+	list-style: none !important;
+	padding: 0 !important;
+	margin: 2.5rem 0 0 !important;
+	display: grid;
+	gap: 0 2.5rem;
+	text-align: left;
+
+	@screen md {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	@screen lg {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	li {
+		margin: 0 !important;
+		padding: 0 !important;
+		border-top: 1px solid var(--color-grey);
+
+		&::before {
+			content: none !important;
+		}
+	}
+}
+
+.related-link {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	height: 100%;
+	padding: 1.25rem 0 1.5rem;
+	text-decoration: none;
+	color: inherit;
+
+	&:hover,
+	&:focus-visible {
+		.related-link__title {
+			color: var(--color-indigo);
+		}
+
+		.related-link__arrow {
+			transform: translateX(4px);
+		}
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--color-indigo);
+		outline-offset: 4px;
+		border-radius: 4px;
+	}
+}
+
+.related-link__type {
+	font-size: var(--size-300);
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--color-slate-600);
+}
+
+.related-link__title {
+	font-size: var(--size-500);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+	color: var(--color-navy);
+	transition: color 0.15s ease;
+}
+
+.related-link__arrow {
+	display: inline-flex;
+	vertical-align: -0.15em;
+	margin-left: 0.3rem;
+	color: var(--color-indigo);
+	transition: transform 0.15s ease;
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+.related-link__summary {
+	font-size: var(--size-400);
+	line-height: 1.55;
+	color: var(--color-slate-600);
+}
+
+/**
+ * Home page: a row of links to every feature page, under "Why Client Octopus".
+ */
+.feature-links {
+	margin-top: 2.5rem;
+	text-align: center;
+}
+
+.feature-links--audience {
+	margin-top: 1.5rem;
+}
+
+.feature-links__label {
+	display: block;
+	font-size: var(--size-300);
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--color-slate-600);
+	margin-bottom: 1rem;
+}
+
+.feature-links__list {
+	list-style: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.6rem;
+
+	li {
+		margin: 0 !important;
+		padding: 0 !important;
+
+		&::before {
+			content: none !important;
+		}
+	}
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.55rem 1rem;
+		border: 1.5px solid var(--color-grey);
+		border-radius: 999px;
+		background: var(--color-white);
+		font-size: var(--size-300);
+		font-weight: 600;
+		color: var(--color-navy);
+		text-decoration: none;
+		transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+		&:hover,
+		&:focus-visible {
+			border-color: var(--color-indigo);
+			color: var(--color-indigo);
+			background: var(--color-accent2);
+		}
+	}
+}

@@ -61,6 +61,30 @@ get_header();
 				</div>
 
 				<div class="card card--before">
+					<span class="card__title">Client Octopus vs Sliced Invoices</span>
+					<p style="color: var(--color-slate-600); margin-bottom: 1.5rem;">A quotes-and-invoices plugin with paid extensions versus one with recurring invoices and e-signatures in the free plan.</p>
+					<a class="button button--ghost" href="/vs-sliced-invoices" style="width:100%; justify-content:center;">Compare &rarr;</a>
+				</div>
+
+				<div class="card card--before">
+					<span class="card__title">Client Octopus vs Jetpack CRM</span>
+					<p style="color: var(--color-slate-600); margin-bottom: 1.5rem;">A broad WordPress CRM with 30+ extensions versus a plugin built around proposals, signatures and getting paid.</p>
+					<a class="button button--ghost" href="/vs-jetpack-crm" style="width:100%; justify-content:center;">Compare &rarr;</a>
+				</div>
+
+				<div class="card card--before">
+					<span class="card__title">Client Octopus vs WP ERP</span>
+					<p style="color: var(--color-slate-600); margin-bottom: 1.5rem;">A WordPress ERP for HR, CRM and accounting versus a focused client workflow with a portal and booking.</p>
+					<a class="button button--ghost" href="/vs-wp-erp" style="width:100%; justify-content:center;">Compare &rarr;</a>
+				</div>
+
+				<div class="card card--before">
+					<span class="card__title">Client Octopus vs SuiteDash</span>
+					<p style="color: var(--color-slate-600); margin-bottom: 1.5rem;">A hosted white-label all-in-one platform versus a plugin inside the WordPress site you already run.</p>
+					<a class="button button--ghost" href="/vs-suitedash" style="width:100%; justify-content:center;">Compare &rarr;</a>
+				</div>
+
+				<div class="card card--before">
 					<span class="card__title">Best WordPress Proposal Plugins</span>
 					<p style="color: var(--color-slate-600); margin-bottom: 1.5rem;">A wider roundup — six real tools, WordPress plugins and SaaS alike, checked against each vendor's own pricing page.</p>
 					<a class="button button--ghost" href="/best-wordpress-proposal-plugins" style="width:100%; justify-content:center;">See the roundup &rarr;</a>
@@ -70,6 +94,9 @@ get_header();
 
 		</div>
 	</div>
+
+	<?php get_template_part( 'related-links' ); ?>
+
 
 	<section class="section section--cta-strip section--gradient">
 		<div class="container animated-up">

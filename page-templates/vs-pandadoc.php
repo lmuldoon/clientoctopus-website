@@ -230,6 +230,9 @@ get_header();
 		</div>
 	</section>
 
+	<?php get_template_part( 'related-links' ); ?>
+
+
 	<!-- ─── CTA ─────────────────────────────────────────────────────── -->
 
 	<section class="section section--cta-strip section--gradient">

@@ -12,7 +12,8 @@ global $meta;
 
 	<footer class="site-footer" role="contentinfo">
 		<div class="container">
-			<div class="site-footer__inner animated-up">
+			<?php $co_footer_cols = 4 + ( co_pages_of_type( 'audience' ) ? 1 : 0 ); ?>
+			<div class="site-footer__inner animated-up" style="--footer-cols: <?php echo (int) $co_footer_cols; ?>">
 
 				<div class="site-footer__brand">
 					<a href="/" aria-label="Client Octopus home">
@@ -33,12 +34,24 @@ global $meta;
 					</div>
 				</div>
 
+				<?php
+				// Feature, comparison and audience links come from the page map
+				// (includes/sitePages.php), so a new page appears here once it exists.
+				$co_features  = co_pages_of_type( 'feature' );
+				$co_compare   = array_slice( co_pages_of_type( 'compare' ), 0, 7, true ); // hub, roundup and the first five vs pages; the rest are one click away on /alternatives
+				$co_audiences = co_pages_of_type( 'audience' );
+				$co_footer_link = static function ( $slug, $page ) {
+					// "Client Octopus vs Dubsado" reads as "vs Dubsado" in a column titled Compare.
+					$label = preg_replace( '/^Client Octopus /', '', $page['title'] );
+					echo '<li><a href="/' . htmlspecialchars( $slug ) . '">' . htmlspecialchars( $label ) . '</a></li>';
+				};
+				?>
+
 				<div class="site-footer__col">
 					<span class="site-footer__col-title">Product</span>
 					<ul>
 						<li><a href="/how-it-works">How it works</a></li>
-						<li><a href="/#pricing">Pricing</a></li>
-						<li><a href="/alternatives">Comparisons</a></li>
+						<li><a href="/pricing">Pricing</a></li>
 						<li><a href="/whats-next">What's next</a></li>
 						<li><a href="/changelog">Changelog</a></li>
 					</ul>
@@ -47,27 +60,37 @@ global $meta;
 				<div class="site-footer__col">
 					<span class="site-footer__col-title">Features</span>
 					<ul>
-						<li><a href="/wordpress-client-portal">Client portal</a></li>
-						<li><a href="/wordpress-invoicing">Invoicing</a></li>
-						<li><a href="/wordpress-proposals">Proposals</a></li>
-						<li><a href="/xero-integration">Xero integration</a></li>
+						<?php foreach ( $co_features as $co_slug => $co_page ) { $co_footer_link( $co_slug, $co_page ); } ?>
 					</ul>
 				</div>
+
+				<div class="site-footer__col">
+					<span class="site-footer__col-title">Compare</span>
+					<ul>
+						<?php foreach ( $co_compare as $co_slug => $co_page ) { $co_footer_link( $co_slug, $co_page ); } ?>
+					</ul>
+				</div>
+
+				<?php if ( $co_audiences ) : ?>
+				<div class="site-footer__col">
+					<span class="site-footer__col-title">Who it&rsquo;s for</span>
+					<ul>
+						<?php foreach ( $co_audiences as $co_slug => $co_page ) { $co_footer_link( $co_slug, $co_page ); } ?>
+					</ul>
+				</div>
+				<?php endif; ?>
 
 				<div class="site-footer__col">
 					<span class="site-footer__col-title">Resources</span>
 					<ul>
 						<li><a href="/docs">Documentation</a></li>
+						<?php if ( co_page_exists( 'templates' ) ) : ?>
+							<li><a href="/templates">Free templates</a></li>
+						<?php endif; ?>
+						<?php foreach ( co_pages_of_type( 'guide', [ 'docs' ] ) as $co_slug => $co_page ) { $co_footer_link( $co_slug, $co_page ); } ?>
 						<li><a href="/#faq">FAQ</a></li>
 						<li><a href="https://customers.freemius.com/store/13667" target="_blank" rel="noopener">Manage licence</a></li>
-					</ul>
-				</div>
-
-				<div class="site-footer__col">
-					<span class="site-footer__col-title">Company</span>
-					<ul>
 						<li><a href="/terms-privacy">Terms &amp; Privacy</a></li>
-						<!-- <li><a href="https://wordpress.org/plugins/clientoctopus/" target="_blank" rel="noopener">WordPress.org</a></li> -->
 					</ul>
 				</div>
 

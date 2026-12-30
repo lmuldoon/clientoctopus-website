@@ -400,6 +400,9 @@ get_header();
 	</section>
 
 
+	<?php get_template_part( 'related-links' ); ?>
+
+
 	<section class="section section--cta-strip section--gradient">
 		<div class="container animated-up">
 
@@ -408,7 +411,7 @@ get_header();
 
 			<div class="cta-strip__actions">
 				<a class="button button--primary plan-button" data-plan-id="48154" href="#">Get Client Octopus free</a>
-				<a class="button button--ghost button--white" href="/#pricing">See pricing</a>
+				<a class="button button--ghost button--white" href="/pricing">See pricing</a>
 			</div>
 
 		</div>

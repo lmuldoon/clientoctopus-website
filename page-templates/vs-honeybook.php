@@ -147,7 +147,7 @@ get_header();
 						<td>&#10003;</td>
 					</tr>
 					<tr>
-						<td>Call booking + calendar sync</td>
+						<td><a href="/wordpress-client-booking">Call booking + calendar sync</a></td>
 						<td>Essentials+ ($49/mo)</td>
 						<td>Pro ($9.99/mo)</td>
 					</tr>
@@ -254,6 +254,9 @@ get_header();
 
 		</div>
 	</section>
+
+	<?php get_template_part( 'related-links' ); ?>
+
 
 	<!-- ─── CTA ─────────────────────────────────────────────────────── -->
 
