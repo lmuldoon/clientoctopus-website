@@ -151,6 +151,9 @@
 	font-size: var(--size-300);
 	//color: rgba(255, 255, 255, 0.25);
 	margin: 0;
+	a {
+		display: inline !important;
+	}
 }
 
 .site-footer__badges {
