@@ -380,7 +380,7 @@ $docs_start = [
 					<li><strong>Declined</strong> — Client rejected the proposal. An optional decline reason is stored.</li>
 					<li><strong>Revision Requested</strong> — Client asked for changes. Their note is stored and visible in the admin.</li>
 					<li><strong>Completed</strong> — Work finished and any payment collected. On Agency, the associated project is locked.</li>
-					<li><strong>Expired</strong> — The proposal link is no longer valid once its expiry date passes. Expiry date is required on every proposal.</li>
+					<li><strong>Expired</strong> — The proposal link is no longer valid once its expiry date passes. It stays open for the whole of its expiry date, in your site's timezone, and can't be paid after it. Expiry date is required on every proposal.</li>
 				</ol>
 				<p><strong>Accepted and completed proposals are read-only.</strong> Once a client has signed, the proposal can no longer be edited — this protects the signing certificate, which records a fingerprint of the proposal as it stood at signing and would otherwise report a tampered document. If you need to change something after acceptance, duplicate the proposal to create an editable copy rather than editing the signed original.</p>
 
@@ -538,7 +538,7 @@ $docs_start = [
 					<li>In your Stripe Dashboard, go to <strong>Developers &rarr; Workbench &rarr; Webhooks</strong> and click <strong>Add destination</strong>.</li>
 					<li>Select <strong>Webhook endpoint</strong> as the destination type.</li>
 					<li>Copy the <strong>Webhook Endpoint URL</strong> from <strong>Client Octopus &rarr; Settings</strong> and paste it into the Endpoint URL field.</li>
-					<li>Under events, select the five events shown below.</li>
+					<li>Under events, select the six events shown below.</li>
 					<li>Save the endpoint, then click into it to reveal the <strong>Signing secret</strong> (<code>whsec_…</code>).</li>
 					<li>Paste that secret into the <strong>Stripe Webhook Signing Secret</strong> field in <strong>Client Octopus &rarr; Settings</strong>.</li>
 				</ol>
@@ -552,10 +552,11 @@ $docs_start = [
 checkout.session.async_payment_succeeded
 checkout.session.async_payment_failed
 checkout.session.expired
-payment_intent.payment_failed</code></pre>
+payment_intent.payment_failed
+charge.refunded</code></pre>
 				</div>
 
-				<p>Those are the only five events Client Octopus acts on, and each one earns its place. <code>checkout.session.completed</code> is what marks an invoice or proposal paid. The two <code>async_payment</code> events cover bank transfers and other delayed methods, where the session finishes before the money actually arrives. <code>checkout.session.expired</code> and <code>payment_intent.payment_failed</code> are what allow a failed payment to be marked failed rather than left sitting as pending. Any other Stripe event sent to this endpoint is accepted and ignored.</p>
+				<p>Those are the only six events Client Octopus acts on, and each one earns its place. <code>checkout.session.completed</code> is what marks an invoice or proposal paid. The two <code>async_payment</code> events cover bank transfers and other delayed methods, where the session finishes before the money actually arrives. <code>checkout.session.expired</code> and <code>payment_intent.payment_failed</code> are what allow a failed payment to be marked failed rather than left sitting as pending. <code>charge.refunded</code> takes a refund you make in Stripe off your revenue, and emails you about it. Any other Stripe event sent to this endpoint is accepted and ignored.</p>
 				<p>If you set this up before, note that Stripe moved the path: <strong>Workbench &rarr; Webhooks &rarr; Add destination</strong> replaces the older <strong>Webhooks &rarr; Add endpoint</strong>.</p>
 
 				<h3 class="h4">Connecting PayPal</h3>
@@ -565,7 +566,7 @@ payment_intent.payment_failed</code></pre>
 					<li>In <strong>Client Octopus &rarr; Settings</strong>, set <strong>Payment Provider</strong> to <strong>PayPal</strong>, then paste the Client ID and Secret into the PayPal API Credentials fields.</li>
 					<li>Set <strong>Mode</strong> to <strong>Sandbox</strong> for testing or <strong>Live</strong> for real payments. This must match whether your Client ID and Secret came from a sandbox or live app.</li>
 					<li>Configure a webhook in the PayPal Developer Dashboard pointing to the webhook URL shown in Client Octopus &rarr; Settings, then paste the resulting <strong>Webhook ID</strong> back into the PayPal API Credentials fields.</li>
-					<li>Subscribe that webhook to the four event types shown below. Selecting &ldquo;All events&rdquo; also works; selecting fewer than these four means some payments will never be recorded.</li>
+					<li>Subscribe that webhook to the five event types shown below. Selecting &ldquo;All events&rdquo; also works; selecting fewer than these five means some payments or refunds will never be recorded.</li>
 				</ol>
 
 				<div class="docs-code">
@@ -576,7 +577,8 @@ payment_intent.payment_failed</code></pre>
 <pre><code>CHECKOUT.ORDER.APPROVED
 PAYMENT.CAPTURE.COMPLETED
 PAYMENT.CAPTURE.DENIED
-CHECKOUT.ORDER.VOIDED</code></pre>
+CHECKOUT.ORDER.VOIDED
+PAYMENT.CAPTURE.REFUNDED</code></pre>
 				</div>
 				<p>Switching <strong>Payment Provider</strong> back to Stripe at any time keeps your PayPal credentials saved but inactive — clients will see Stripe checkout again immediately.</p>
 
@@ -584,10 +586,12 @@ CHECKOUT.ORDER.VOIDED</code></pre>
 				<p>On any proposal, enable payment and set a <strong>deposit percentage</strong> (1–100%). The client pays the deposit when they accept. You can mark the balance as due on project completion, which triggers a second checkout session with your active payment provider.</p>
 
 				<h3 class="h4">Currencies</h3>
-				<p>Client Octopus supports 20 currencies, including GBP, USD, EUR, CAD, AUD, JPY, CHF, NZD, SEK, NOK, DKK, SGD, HKD, INR, PLN, CZK, BRL, MXN, ZAR, and KRW. Set a <strong>Default Currency</strong> in Settings (or during first-time setup) so new proposals and invoices open in the currency you actually bill in, or set the currency on each proposal individually. Existing records keep whichever currency they were created with if you change your default later.</p>
+				<p>Client Octopus supports 21 currencies, including GBP, USD, EUR, CAD, AUD, JPY, CHF, NZD, SEK, NOK, DKK, SGD, HKD, INR, PLN, CZK, BRL, MXN, ZAR, KRW, and AED. Set a <strong>Default Currency</strong> in Settings (or during first-time setup) so new proposals and invoices open in the currency you actually bill in, or set the currency on each proposal individually. Existing records keep whichever currency they were created with if you change your default later.</p>
+				<p>PayPal doesn't take payments in INR, ZAR, KRW or AED. With PayPal as your payment provider, invoices and proposals in those currencies don't show a Pay Now button, and Settings and each editor's currency picker warn you. Stripe takes all 21.</p>
 
 				<h3 class="h4">Refunds</h3>
-				<p>Refunds can be initiated from <strong>Client Octopus &rarr; Proposals</strong> on any completed payment made via Stripe — no manual action in the Stripe dashboard is needed. Refunds for PayPal payments currently need to be issued directly from your PayPal account.</p>
+				<p>Issue refunds in your Stripe Dashboard or PayPal account. With the <code>charge.refunded</code> (Stripe) or <code>PAYMENT.CAPTURE.REFUNDED</code> (PayPal) webhook event selected, Client Octopus takes each refund off your revenue in Analytics, the Analytics CSV, the client's Total Paid and the invoice list, and emails you about it. A refunded invoice still shows as paid, so nothing is billed again.</p>
+				<p>If a payment arrives for an invoice or proposal that was already paid, cancelled or declined, for example a client paying from two browser tabs, you're emailed so you can refund it.</p>
 
 				<h3 class="h4">Payment failure notifications</h3>
 				<p>If a payment attempt on a proposal or invoice is declined, expired, cancelled, or needs extra verification from the client's bank, both you and the client are emailed automatically. Verification-required attempts get distinct, reassuring copy explaining the next step, rather than reading like a broken card.</p>
@@ -1031,7 +1035,7 @@ $data = json_decode( $payload, true );
 					</tbody>
 				</table>
 				</div>
-				<p>A 3-second cooldown applies between requests. Quotas reset on the 1st of each month. Shared across your team on Agency.</p>
+				<p>A 3-second cooldown applies between requests. Quotas reset on the 1st of each month. Shared across your team on Agency. One request can send up to 12,000 characters per section, or 2,000 for a Generate brief, and the Generate box shows a character count.</p>
 
 				<h3 class="h4">How it works</h3>
 				<p>AI requests are processed through a Client Octopus relay server. Your WordPress site never calls the AI provider directly. This keeps your credentials private and allows Client Octopus to track costs and enforce plan quotas server-side. Proposal text is sent to the relay only when you trigger an AI action and is not retained after the response is returned.</p>
@@ -1375,7 +1379,7 @@ $data = json_decode( $payload, true );
 				<p>If payment events are not reaching Client Octopus, work through this checklist:</p>
 				<p><strong>Stripe:</strong></p>
 				<ul>
-					<li><strong>Correct events selected</strong> — at minimum the endpoint must be subscribed to <code>checkout.session.completed</code>, the event that marks a payment received. The full set of five is listed under <a href="#payments">Payments</a>. Check <strong>Stripe Dashboard &rarr; Webhooks &rarr; [your endpoint] &rarr; Events</strong>. Note that <code>payment_intent.succeeded</code> is <em>not</em> used by Client Octopus — subscribing to that alone shows successful deliveries in Stripe while no payment is ever recorded.</li>
+					<li><strong>Correct events selected</strong> — at minimum the endpoint must be subscribed to <code>checkout.session.completed</code>, the event that marks a payment received. The full set of six is listed under <a href="#payments">Payments</a>. Check <strong>Stripe Dashboard &rarr; Webhooks &rarr; [your endpoint] &rarr; Events</strong>. Note that <code>payment_intent.succeeded</code> is <em>not</em> used by Client Octopus — subscribing to that alone shows successful deliveries in Stripe while no payment is ever recorded.</li>
 					<li><strong>Signing secret copied correctly</strong> — the webhook signing secret (starting with <code>whsec_</code>) must match the value saved in <strong>Client Octopus &rarr; Settings &rarr; Stripe</strong>. It is different from your API secret key.</li>
 					<li><strong>Endpoint is publicly accessible</strong> — Stripe cannot reach <code>localhost</code> or sites behind a VPN. Use a live URL or the <a href="https://stripe.com/docs/stripe-cli" rel="noopener noreferrer" target="_blank">Stripe CLI</a> (<code>stripe listen --forward-to</code>) for local testing.</li>
 					<li><strong>Test with the Stripe CLI</strong> — run <code>stripe trigger checkout.session.completed</code>. To confirm it arrived, open the endpoint in the <strong>Stripe Dashboard</strong> and check its delivery list: a <code>200</code> response means Client Octopus received and accepted the event. Triggering <code>payment_intent.succeeded</code> also returns <code>200</code> but does nothing, so it is not a useful test.</li>

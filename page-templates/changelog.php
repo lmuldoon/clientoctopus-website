@@ -28,6 +28,42 @@ get_header();
 		<div class="container small-text-container">
 			<div class="changelog-entry animated-up">
 				<div class="changelog-entry__header">
+					<h2 class="changelog-entry__version">1.5.1</h2>
+					<span class="changelog-entry__date">December 2026</span>
+					<span class="badge badge--release">Update</span>
+				</div>
+				<div class="stack changelog-entry__body">
+					<h3>New</h3>
+					<ul>
+						<li>UAE Dirham (AED). Analytics converts it through its fixed US dollar rate, as the exchange-rate service does not quote it</li>
+						<li>An email to you when a payment arrives for an invoice or proposal that was already paid, cancelled or declined, for example a client paying from two tabs, so you can refund it in Stripe or PayPal</li>
+						<li>Refunds you make in Stripe or PayPal now come off your revenue in Analytics, the Analytics CSV, a client's Total Paid and the invoice list, and you get an email about each one. Nothing is billed again: a refunded invoice still shows as paid. Add the charge.refunded event to your Stripe webhook, or PAYMENT.CAPTURE.REFUNDED to your PayPal webhook, to turn this on</li>
+					</ul>
+
+					<h3>Tweaks</h3>
+					<ul>
+						<li>Exchange rates are now fetched from Frankfurter's current address, api.frankfurter.dev. The old address only redirects there</li>
+						<li>With PayPal selected, invoices and proposals in a currency PayPal does not take (INR, ZAR, KRW, AED) no longer show a Pay Now button that could only fail. Settings &rarr; Payments and each editor's currency picker now warn you about it</li>
+						<li>Updated to the current Stripe API version. Checkout stays card-only, with Apple Pay and Google Pay where the client's device supports them</li>
+						<li>AI writing tools now limit how much text one request can send: 12,000 characters per section, 2,000 for a Generate brief. The Generate box shows a character count</li>
+					</ul>
+
+					<h3>Fixes</h3>
+					<ul>
+						<li>A payment confirmed by Stripe or PayPal and by the client's return page at the same moment could be processed twice: two payment emails, two portal invites, a duplicate deposit invoice and doubled revenue in Analytics. Each payment is now processed once</li>
+						<li>The payment.completed webhook was sent twice for every proposal payment</li>
+						<li>A proposal now stays open for the whole of its expiry date, in your site's timezone. It used to close at the start of that day, while still showing the Accept button</li>
+						<li>A proposal could still be paid after its expiry date, until the nightly check marked it expired</li>
+						<li>The expiry warning email sent to clients when no "Proposal expiring soon" automation is set up went to the wrong address</li>
+						<li>Two overlapping scheduled runs could create and charge a recurring invoice twice, and recurring invoices could go out a day early or late depending on the database timezone</li>
+						<li>Someone retrying a rate-limited action, such as a booking or sign-in, could stay locked out well past the stated limit, because each attempt restarted the wait</li>
+						<li>A recurring invoice set to end on a date, or never, could not be saved ("Invalid parameter(s): max_occurrences"). Only "After N invoices" worked</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="changelog-entry animated-up">
+				<div class="changelog-entry__header">
 					<h2 class="changelog-entry__version">1.5.0</h2>
 					<span class="changelog-entry__date">December 2026</span>
 					<span class="badge badge--release">Update</span>
